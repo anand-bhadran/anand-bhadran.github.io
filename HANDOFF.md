@@ -30,7 +30,7 @@ Single-page static site with **no build step, bundler, or npm dependencies**.
 ### Hero Orbit (`#top` / `.portrait`)
 - `.orbit` and `.orbit-pill` do not rotate. Every 3 seconds JS picks a random pill and adds `.glare` for a faint gliding sheen (`@keyframes glare`).
 - Pills are generated dynamically in JS from `.skills .sk` (the **Tools & Stack** cards, excluding `Core`).
-- Each pill inherits its card's `--hue` pastel border (`applyPastelBorders('.sk', 86)`). Cards use three hue groups: Data*/CRM = blue (`212`), GTM/Revenue = amber (`28`), the rest = violet (`275`). Clicking a pill smoothly scrolls to its matching Skills card (`scrollIntoView` + `.is-flash`).
+- Each pill inherits its card's `--hue` pastel border (`applyPastelBorders('.sk', 48)`, same 48% mix as the orbit pills). Cards use three hue groups: Data*/CRM = blue (`212`), GTM/Revenue = amber (`28`), the rest = violet (`275`). Clicking a pill smoothly scrolls to its matching Skills card (`scrollIntoView` + `.is-flash`).
 
 ### Portfolio Showcase (`#work`)
 - Driven by `SHOWCASE` and `PREVIEWS` (inline SVG illustrations) in `<script>`.

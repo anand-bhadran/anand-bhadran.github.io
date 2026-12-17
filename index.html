@@ -129,22 +129,22 @@ button.tile{width:100%;font:inherit;text-align:left;cursor:pointer}
 .portrait{position:relative;justify-self:center;width:min(460px,88vw);aspect-ratio:1}
 .portrait .halo{position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle at 50% 40%,var(--accent-soft),transparent 70%)}
 .portrait .ring{position:absolute;inset:4%;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--accent) 35%,transparent)}
-.avatar{position:absolute;inset:16%;border-radius:50%;overflow:hidden;box-shadow:var(--shadow);background:#eae6dd}
+.avatar{position:absolute;inset:16%;border-radius:50%;overflow:hidden;box-shadow:var(--shadow);background:#eae6dd;-webkit-mask-image:radial-gradient(circle,#000 72%,rgba(0,0,0,.78) 87%,transparent 100%);mask-image:radial-gradient(circle,#000 72%,rgba(0,0,0,.78) 87%,transparent 100%)}
 .avatar img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 40%}
 .avatar .avatar-dark{display:none}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .avatar{background:transparent;box-shadow:none;-webkit-mask-image:radial-gradient(circle,#000 72%,rgba(0,0,0,.78) 87%,transparent 100%);mask-image:radial-gradient(circle,#000 72%,rgba(0,0,0,.78) 87%,transparent 100%)}
+  :root:not([data-theme="light"]) .avatar{background:transparent;box-shadow:none}
   :root:not([data-theme="light"]) .avatar .avatar-light{display:none}
   :root:not([data-theme="light"]) .avatar .avatar-dark{display:block}
 }
-:root[data-theme="dark"] .avatar{background:transparent;box-shadow:none;-webkit-mask-image:radial-gradient(circle,#000 72%,rgba(0,0,0,.78) 87%,transparent 100%);mask-image:radial-gradient(circle,#000 72%,rgba(0,0,0,.78) 87%,transparent 100%)}
+:root[data-theme="dark"] .avatar{background:transparent;box-shadow:none}
 :root[data-theme="dark"] .avatar .avatar-light{display:none}
 :root[data-theme="dark"] .avatar .avatar-dark{display:block}
 .orbit{position:absolute;inset:0;z-index:5;pointer-events:none}
 .orbit > span{position:absolute;left:50%;top:50%;transform:rotate(var(--a)) translate(calc(min(460px,88vw)/2 - 12px)) rotate(calc(-1 * var(--a)))}
-.orbit-pill{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:7px;translate:-50% -50%;white-space:nowrap;padding:8px 16px;border-radius:999px;background:color-mix(in srgb,hsl(var(--hue,212),82%,66%) 8%,var(--card));border:1.5px solid color-mix(in srgb,hsl(var(--hue,212),82%,66%) 86%,var(--line));color:var(--muted);font:700 13.5px var(--body);box-shadow:0 8px 20px -14px rgba(26,24,48,.5);cursor:pointer;pointer-events:auto;transition:scale .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}
+.orbit-pill{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:7px;translate:-50% -50%;white-space:nowrap;padding:8px 16px;border-radius:999px;background:color-mix(in srgb,hsl(var(--hue,212),82%,66%) 8%,var(--card));border:1.5px solid color-mix(in srgb,hsl(var(--hue,212),82%,66%) 48%,var(--line));color:var(--muted);font:700 13.5px var(--body);box-shadow:0 8px 20px -14px rgba(26,24,48,.5);cursor:pointer;pointer-events:auto;transition:scale .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}
 .orbit-pill i{display:inline-grid;place-items:center;width:15px;height:15px;flex:none;font-style:normal;color:var(--accent);opacity:.68;font-size:14.5px;line-height:1}
-.orbit-pill:hover{color:color-mix(in srgb,var(--ink) 60%,var(--muted));font-weight:800;scale:1.03;background:color-mix(in srgb,hsl(var(--hue,212),82%,66%) 13%,var(--card));border-color:color-mix(in srgb,hsl(var(--hue,212),82%,66%) 94%,var(--line));box-shadow:0 0 0 2px color-mix(in srgb,hsl(var(--hue,212),82%,66%) 16%,transparent),0 8px 20px -14px rgba(26,24,48,.5)}
+.orbit-pill:hover{color:color-mix(in srgb,var(--ink) 60%,var(--muted));font-weight:800;scale:1.03;background:color-mix(in srgb,hsl(var(--hue,212),82%,66%) 13%,var(--card));border-color:color-mix(in srgb,hsl(var(--hue,212),82%,66%) 64%,var(--line));box-shadow:0 0 0 2px color-mix(in srgb,hsl(var(--hue,212),82%,66%) 16%,transparent),0 8px 20px -14px rgba(26,24,48,.5)}
 .orbit-pill:hover i{opacity:.9}
 .orbit-pill::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 35%,var(--glare) 50%,transparent 65%);transform:translateX(-120%);opacity:0}
 .orbit-pill.glare::after{animation:glare 1.3s ease-out}
@@ -357,10 +357,10 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
       <div class="sk reveal"><h3><i>▥</i>Data Visualisation</h3><div class="chips"><span>Looker</span><span>Tableau</span><span>Power BI</span><span>Streamlit</span><span>Matplotlib</span></div></div>
       <div class="sk reveal"><h3><i>▤</i>Database</h3><div class="chips"><span>SQL</span><span>PostgreSQL</span><span>Supabase</span><span>MongoDB</span><span>MySQL</span></div></div>
       <div class="sk reveal"><h3><i>◈</i>CRM</h3><div class="chips"><span>Salesforce</span><span>HubSpot</span><span>Zoho</span></div></div>
-      <div class="sk reveal"><h3><i>⚙</i>GTM Automation</h3><div class="chips"><span>n8n</span><span>Outreach</span><span>Woodpecker</span><span>CloudTalk</span><span>Zapier</span></div></div>
-      <div class="sk reveal"><h3><i>◔</i>Revenue Operations</h3><div class="chips"><span>Gong</span><span class="sub">Salesloft</span><span class="sub">DealHub</span></div></div>
       <div class="sk reveal"><h3><i>✦</i>AI</h3><div class="chips"><span>Claude</span><span>Gemini</span><span>Qwen</span><span>Claude Code</span><span>Antigravity CLI</span><span>LLM Studio</span></div></div>
       <div class="sk reveal"><h3><i>⟨/⟩</i>Programming</h3><div class="chips"><span>Python</span><span>Vue JS</span><span>HTML/CSS</span><span>Jupyter</span><span>GitHub</span><span>Docker</span><span>AWS</span><span>Jira</span><span class="sub">REST API</span></div></div>
+      <div class="sk reveal"><h3><i>⚙</i>GTM Automation</h3><div class="chips"><span>n8n</span><span>Outreach</span><span>Woodpecker</span><span>CloudTalk</span><span>Zapier</span></div></div>
+      <div class="sk reveal"><h3><i>◔</i>Revenue Operations</h3><div class="chips"><span>Gong</span><span class="sub">Salesloft</span><span class="sub">DealHub</span></div></div>
     </div>
     <div class="two">
       <div class="list reveal"><h3>Certifications</h3><ul>
@@ -778,7 +778,7 @@ var PREVIEWS = {
       if(!el.classList.contains('core-block')) el.style.background = 'color-mix(in srgb, hsl(' + hue + ', 82%, 66%) 8%, var(--card))';
     });
   }
-  applyPastelBorders('.sk', 86);
+  applyPastelBorders('.sk', 48);
 
   /* subtle representative icon on each skill pill */
   var SKILL_ICONS = {

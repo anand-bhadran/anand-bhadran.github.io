@@ -25,12 +25,14 @@ Single-page static site with **no build step, bundler, or npm dependencies**.
 - Light mode (`:root`): warm parchment/stone palette (`--paper: #ece8df`, `--paper-2: #e2ddd2`, `--card: #f4f1ea`).
 - Dark mode (`@media (prefers-color-scheme: dark)` and `:root[data-theme="dark"]`): slate-indigo palette (`--paper: #1d1c2b`, `--paper-2: #242336`, `--card: #2a293e`).
 - Theme toggle (`.theme-btn`) persists choice in `localStorage` under `ab-theme`.
-- Hero portrait swaps `.avatar-light` (`assets/avatar.jpg`) and `.avatar-dark` (`assets/avatar-dark.jpg`) based on theme, with a radial `mask-image` edge fade in dark mode.
+- Hero portrait swaps `.avatar-light` (`assets/avatar.jpg`) and `.avatar-dark` (`assets/avatar-dark.jpg`) based on theme. Both modes use a radial `mask-image` edge fade so the circle blends into the page background.
 
 ### Hero Orbit (`#top` / `.portrait`)
 - `.orbit` and `.orbit-pill` do not rotate. Every 3 seconds JS picks a random pill and adds `.glare` for a faint gliding sheen (`@keyframes glare`).
 - Pills are generated dynamically in JS from `.skills .sk` (the **Tools & Stack** cards, excluding `Core`).
 - Each pill inherits its card's `--hue` pastel border (`applyPastelBorders('.sk', 48)`, same 48% mix as the orbit pills). Cards use three hue groups: Data*/CRM = blue (`212`), GTM/Revenue = amber (`28`), the rest = violet (`275`). Clicking a pill smoothly scrolls to its matching Skills card (`scrollIntoView` + `.is-flash`).
+
+Page order: Hero, Skills (`#skills`), Portfolio Showcase (`#work`), Experience (`#route`), Life (`#life`), Social (`#connect`). Top nav links follow this same order.
 
 ### Portfolio Showcase (`#work`)
 - Driven by `SHOWCASE` and `PREVIEWS` (inline SVG illustrations) in `<script>`.
@@ -42,7 +44,9 @@ Single-page static site with **no build step, bundler, or npm dependencies**.
 - **Core strengths:** Standalone full-width `.sk.core-block` card above **What I work with**.
 - **What I work with (`Tools & Stack`):** 10 cards in a 2-column grid (`1fr 1fr`, `align-items: start`; 1 column `<= 720px`).
 - **Pill conventions:**
-  - `SKILL_ICONS` JS map injects a `14×14` SVG icon into every `.chips span`. **When adding or renaming a skill pill, add/update its key in `SKILL_ICONS` too.**
+  - `SKILL_ICONS` JS map injects a `16×16` SVG icon into every `.chips span`. **When adding or renaming a skill pill, add/update its key in `SKILL_ICONS` too.**
+  - `.sub` = subtle pill (faded muted text, no special color). Used for the 4 skills still being learned: `Informatica`, `REST API`, `Salesloft`, `DealHub`.
+  - Card titles drive the orbit pills, so renaming or reordering a card updates the orbit too. Current card order: Data Analysis, Data Governance, Data sources, Data Visualisation, Database, CRM, AI, Programming, GTM Automation, Revenue Operations.
 
 ### Contact Modal & Email Delivery (`#contactModal`)
 - All 3 `[data-open-contact]` triggers (top nav, hero CTA, Social `Email` tile) open `#contactModal`.
@@ -56,7 +60,7 @@ Single-page static site with **no build step, bundler, or npm dependencies**.
 ## 3. Pending / Future Updates
 
 1. **Streamlit links:** Social tile (`data-todo="streamlit"` in `#connect`) still points generically to `https://share.streamlit.io/`, and the `Streamlit apps` card in `SHOWCASE` is `Coming soon` without a `url`.
-2. **Exploring pills:** `Informatica`, `REST API`, `Salesloft`, and `DealHub` are shown as normal pills now. They can be split into a separate group later if needed.
+2. **Pills to learn:** `Informatica`, `REST API`, `Salesloft`, and `DealHub` use the subtle `.sub` style. Promote them to normal pills once learned.
 
 ---
 

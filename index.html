@@ -180,7 +180,9 @@ a.item:hover{transform:translateY(-4px);border-color:var(--accent)}
 .body p{color:var(--muted);font-size:15.5px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
 .tags span{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper-2);color:var(--muted)}
-.go{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14.5px;color:var(--accent)}
+.go{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:13.5px;color:color-mix(in srgb,var(--accent) 78%,var(--muted));white-space:nowrap;flex:none}
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.title-row h3{min-width:0}
 .item.add{border-style:dashed;box-shadow:none;background:transparent;justify-content:center;align-items:center;text-align:center;padding:40px 24px;min-height:300px}
 .item.add b{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;border:2px dashed var(--line);font-size:26px;color:var(--muted);margin-bottom:14px}
 
@@ -261,6 +263,8 @@ a.lcard:hover{transform:translateY(-4px);border-color:var(--accent)}
 a.yt:hover .thumb-frame img{transform:scale(1.04)}
 .yt-meta{display:flex;align-items:center;gap:12px}
 .yt-meta img{width:40px;height:40px;border-radius:50%;flex:none}
+.yt-meta .go{margin-left:auto}
+.yt-meta h3{min-width:0}
 .lcard .lbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .lcard h3{font-size:1.25rem}
 .lcard p{color:var(--muted);font-size:14.5px;line-height:1.55}
@@ -309,7 +313,7 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
       <div class="cta">
         <a class="btn btn-dark" href="#work">Portfolio
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-line" href="https://www.linkedin.com/in/anandbhadran" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/anandbhadran" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity=".6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 11v5M8 8v.1M12 16v-5m0 2c0-1.5 1-2 2.2-2s1.8.8 1.8 2v3"/></svg>LinkedIn</a>
         <button class="btn btn-line btn-round mail-btn" type="button" aria-label="Email Anand" aria-expanded="false" aria-controls="contactModal" data-open-contact>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
         </button>
@@ -345,7 +349,7 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
       <span class="eyebrow">Skills</span>
       <h2>Core strengths</h2>
     </div>
-    <div class="sk core-block reveal"><h3><i>◎</i>Core</h3><div class="chips"><span>Data Analysis &amp; Visualisation</span><span>Data Quality &amp; Migration</span><span>Data Governance</span><span>CRM Management</span><span>Reporting &amp; Dashboards</span><span>Sales &amp; GTM Analytics</span><span>Lead Routing</span><span>Workflow &amp; Automation</span></div></div>
+    <div class="sk core-block reveal"><h3><i>◎</i>Core</h3><div class="chips"><span>Data Analysis &amp; Visualisation</span><span>Data Quality &amp; Migration</span><span>Data Governance</span><span>CRM Management</span><span>Reporting &amp; Dashboards</span><span>Sales &amp; GTM Analytics</span><span>Lead Routing</span><span>Workflow &amp; Automation</span><span>Business Development</span></div></div>
     <div class="sec-head sub-head reveal">
       <span class="eyebrow">Tools &amp; Stack</span>
       <h2>What I work with</h2>
@@ -355,10 +359,10 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
       <div class="sk reveal"><h3><i>❖</i>Data Governance</h3><div class="chips"><span>RingLead</span><span class="sub">Informatica</span></div></div>
       <div class="sk reveal"><h3><i>⛁</i>Data sources</h3><div class="chips"><span>ZoomInfo</span><span>Cognism</span><span>Crunchbase</span><span>LinkedIn</span><span>Apollo</span><span>Clay</span><span>D&amp;B</span></div></div>
       <div class="sk reveal"><h3><i>▥</i>Data Visualisation</h3><div class="chips"><span>Looker</span><span>Tableau</span><span>Power BI</span><span>Streamlit</span><span>Matplotlib</span></div></div>
-      <div class="sk reveal"><h3><i>▤</i>Database</h3><div class="chips"><span>SQL</span><span>PostgreSQL</span><span>Supabase</span><span>MongoDB</span><span>MySQL</span></div></div>
-      <div class="sk reveal"><h3><i>◈</i>CRM</h3><div class="chips"><span>Salesforce</span><span>HubSpot</span><span>Zoho</span></div></div>
       <div class="sk reveal"><h3><i>✦</i>AI</h3><div class="chips"><span>Claude</span><span>Gemini</span><span>Qwen</span><span>Claude Code</span><span>Antigravity CLI</span><span>LLM Studio</span></div></div>
       <div class="sk reveal"><h3><i>⟨/⟩</i>Programming</h3><div class="chips"><span>Python</span><span>Vue JS</span><span>HTML/CSS</span><span>Jupyter</span><span>GitHub</span><span>Docker</span><span>AWS</span><span>Jira</span><span class="sub">REST API</span></div></div>
+      <div class="sk reveal"><h3><i>▤</i>Database</h3><div class="chips"><span>SQL</span><span>PostgreSQL</span><span>Supabase</span><span>MongoDB</span><span>MySQL</span></div></div>
+      <div class="sk reveal"><h3><i>◈</i>CRM</h3><div class="chips"><span>Salesforce</span><span>HubSpot</span><span>Zoho</span></div></div>
       <div class="sk reveal"><h3><i>⚙</i>GTM Automation</h3><div class="chips"><span>n8n</span><span>Outreach</span><span>Woodpecker</span><span>CloudTalk</span><span>Zapier</span></div></div>
       <div class="sk reveal"><h3><i>◔</i>Revenue Operations</h3><div class="chips"><span>Gong</span><span class="sub">Salesloft</span><span class="sub">DealHub</span></div></div>
     </div>
@@ -372,8 +376,8 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
         <li><span>RingLead</span><small>ZoomInfo</small></li>
       </ul></div>
       <div class="list reveal"><h3>Education</h3><ul>
-        <li><span>MBA, Marketing<br><small style="font-weight:600">School of Management &amp; Business Studies, MG University</small></span><small>2009 – 2011</small></li>
-        <li><span>B.Tech, Computer Science<br><small style="font-weight:600">Ilahia College of Engineering &amp; Technology</small></span><small>2005 – 2009</small></li>
+        <li><span>MBA, Marketing<br><small style="font-weight:600">School of Management &amp; Business Studies, MG University, Kottayam</small></span><small>2009 – 2011</small></li>
+        <li><span>B.Tech, Computer Science<br><small style="font-weight:600">Ilahia College of Engineering &amp; Technology, Muvattupuzha</small></span><small>2005 – 2009</small></li>
       </ul></div>
     </div>
   </div>
@@ -401,7 +405,7 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
     <div class="route">
       <article class="stop now reveal">
         <header><h3>Sr. Data Operations Analyst</h3><span class="when">Apr 2023 – Apr 2026</span></header>
-        <p class="where">Deel Inc. · California, USA (Remote)</p>
+        <p class="where">Deel Inc. · Remote</p>
         <ul>
           <li>Owned CRM and Data Operations for global GTM teams: Marketing, Events, Partnerships and Sales.</li>
           <li>Built Salesforce and Looker reports and dashboards for Territory and Sales Planning.</li>
@@ -413,7 +417,7 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
       </article>
       <article class="stop reveal">
         <header><h3>Sr. Business Development Executive</h3><span class="when">Jun 2020 – Mar 2023</span></header>
-        <p class="where">Webdura Technologies · Infopark, Cochin</p>
+        <p class="where">Webdura Technologies · Cochin</p>
         <ul>
           <li>Managed sales data and pipeline in CRM for 10+ EU/UK accounts.</li>
           <li>Supported territory planning, sales reporting and forecasting for EU/UK markets.</li>
@@ -449,10 +453,9 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
         <div class="art thumb"><span class="thumb-frame"><img src="assets/yt-royal-cannons.jpg" alt="Video thumbnail: Royal Cannons! French vs HRE, an Age of Empires IV battle" width="960" height="540" loading="lazy"><span class="yt-bar" aria-hidden="true"></span></span></div>
         <div class="lbody">
           <span class="tag">YouTube channel</span>
-          <div class="yt-meta"><img src="assets/anand-console-icon.png" alt="" width="40" height="40"><h3>Anand Console</h3></div>
+          <div class="yt-meta"><img src="assets/anand-console-icon.png" alt="" width="40" height="40"><h3>Anand Console</h3><span class="go">Watch <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
           <p>My gaming channel: Age of Empires IV matches and strategy, recorded, edited and published end to end.</p>
           <div class="facts"><span>Strategy games</span><span>Video editing</span><span>Shorts</span></div>
-          <span class="go">Watch on YouTube <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </div>
       </a>
         <article class="lcard yoga reveal">
@@ -622,9 +625,11 @@ var PREVIEWS = {
     var soon = !it.url;
     el.innerHTML = '<div class="preview">' + (PREVIEWS[it.preview] || '') +
       (it.badge ? '<span class="badge' + (soon ? ' soon' : '') + '">' + it.badge + '</span>' : '') + '</div>' +
-      '<div class="body"><span class="kind">' + it.kind + '</span><h3>' + it.title + '</h3><p>' + it.text + '</p>' +
-      '<div class="tags">' + (it.tags || []).map(function(t){ return '<span>' + t + '</span>'; }).join('') + '</div>' +
-      (it.url ? '<span class="go">Open <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>' : '') + '</div>';
+      '<div class="body"><span class="kind">' + it.kind + '</span>' +
+      '<div class="title-row"><h3>' + it.title + '</h3>' +
+      (it.url ? '<span class="go">Open <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>' : '') + '</div>' +
+      '<p>' + it.text + '</p>' +
+      '<div class="tags">' + (it.tags || []).map(function(t){ return '<span>' + t + '</span>'; }).join('') + '</div></div>';
     return el;
   }
   SHOWCASE.forEach(function(it){ grid.appendChild(card(it)); });
@@ -765,13 +770,13 @@ var PREVIEWS = {
   spy();
 
   /* soft pastel borders for Skills cards, in three colour groups:
-     1) Data* and CRM (blue), 2) GTM and Revenue (amber), 3) the rest (violet) */
+     1) Data* except Database (blue), 2) CRM, GTM and Revenue (amber), 3) AI, Programming and Database (violet) */
   function applyPastelBorders(selector, mix){
     var nodes = Array.prototype.slice.call(document.querySelectorAll(selector));
     nodes.forEach(function(el){
       var h3 = el.querySelector('h3');
       var title = h3 ? (h3.lastChild ? h3.lastChild.textContent : h3.textContent).trim() : '';
-      var hue = /^(Data|CRM)/i.test(title) ? 212 : /^(GTM|Revenue)/i.test(title) ? 28 : 275;
+      var hue = /^Database/i.test(title) ? 275 : /^Data/i.test(title) ? 212 : /^(CRM|GTM|Revenue)/i.test(title) ? 28 : 275;
       el.dataset.hue = hue;
       el.style.setProperty('--hue', hue);
       el.style.borderColor = 'color-mix(in srgb, hsl(' + hue + ', 82%, 66%) ' + mix + '%, var(--line))';
@@ -790,6 +795,7 @@ var PREVIEWS = {
     'Sales & GTM Analytics': '<path d="M4 16l5-5 4 3 7-7"/><path d="M15 7h5v5"/>',
     'Lead Routing': '<circle cx="6" cy="6" r="2.3"/><circle cx="18" cy="7" r="2.3"/><circle cx="18" cy="17" r="2.3"/><path d="M8.3 6H12l3.7 1M12 6v7l3.7 4"/>',
     'Workflow & Automation': '<path d="M13 2L5 14h6l-1 8 9-12h-6z"/>',
+    'Business Development': '<rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 13h16"/>',
     'Salesforce': '<path d="M7 18h10a4 4 0 0 0 .6-7.9A5.5 5.5 0 0 0 7.2 8.8 3.8 3.8 0 0 0 7 18z"/>',
     'HubSpot': '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="5" r="1.5"/><circle cx="18" cy="16" r="1.5"/><circle cx="6" cy="16" r="1.5"/><path d="M12 6.5V9M14.5 13.6l2.3 1.5M9.5 13.6L7.2 15.1"/>',
     'Zoho': '<rect x="4" y="6" width="7" height="7" rx="1.5"/><rect x="13" y="11" width="7" height="7" rx="1.5"/><path d="M11 9.5h3.5V11"/>',

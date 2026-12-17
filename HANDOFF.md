@@ -30,7 +30,7 @@ Single-page static site with **no build step, bundler, or npm dependencies**.
 ### Hero Orbit (`#top` / `.portrait`)
 - `.orbit` and `.orbit-pill` do not rotate. Every 3 seconds JS picks a random pill and adds `.glare` for a faint gliding sheen (`@keyframes glare`).
 - Pills are generated dynamically in JS from `.skills .sk` (the **Tools & Stack** cards, excluding `Core`).
-- Each pill inherits its card's `--hue` pastel border (`applyPastelBorders('.sk', 48)`, same 48% mix as the orbit pills). Cards use three hue groups: Data*/CRM = blue (`212`), GTM/Revenue = amber (`28`), the rest = violet (`275`). Clicking a pill smoothly scrolls to its matching Skills card (`scrollIntoView` + `.is-flash`).
+- Each pill inherits its card's `--hue` pastel border (`applyPastelBorders('.sk', 48)`, same 48% mix as the orbit pills). Cards use three hue groups: Data* (except Database) = blue (`212`), CRM/GTM/Revenue = amber (`28`), AI/Programming/Database = violet (`275`). Clicking a pill smoothly scrolls to its matching Skills card (`scrollIntoView` + `.is-flash`).
 
 Page order: Hero, Skills (`#skills`), Portfolio Showcase (`#work`), Experience (`#route`), Life (`#life`), Social (`#connect`). Top nav links follow this same order.
 
@@ -46,7 +46,7 @@ Page order: Hero, Skills (`#skills`), Portfolio Showcase (`#work`), Experience (
 - **Pill conventions:**
   - `SKILL_ICONS` JS map injects a `16×16` SVG icon into every `.chips span`. **When adding or renaming a skill pill, add/update its key in `SKILL_ICONS` too.**
   - `.sub` = subtle pill (faded muted text, no special color). Used for the 4 skills still being learned: `Informatica`, `REST API`, `Salesloft`, `DealHub`.
-  - Card titles drive the orbit pills, so renaming or reordering a card updates the orbit too. Current card order: Data Analysis, Data Governance, Data sources, Data Visualisation, Database, CRM, AI, Programming, GTM Automation, Revenue Operations.
+  - Card titles drive the orbit pills, so renaming or reordering a card updates the orbit too. Current card order: Data Analysis, Data Governance, Data sources, Data Visualisation, AI, Programming, Database, CRM, GTM Automation, Revenue Operations.
 
 ### Contact Modal & Email Delivery (`#contactModal`)
 - All 3 `[data-open-contact]` triggers (top nav, hero CTA, Social `Email` tile) open `#contactModal`.

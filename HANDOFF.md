@@ -28,9 +28,9 @@ Single-page static site with **no build step, bundler, or npm dependencies**.
 - Hero portrait swaps `.avatar-light` (`assets/avatar.jpg`) and `.avatar-dark` (`assets/avatar-dark.jpg`) based on theme, with a radial `mask-image` edge fade in dark mode.
 
 ### Hero Orbit (`#top` / `.portrait`)
-- `.orbit` and `.orbit-pill` slowly rotate (`450s`) and pause on `.portrait:hover`.
+- `.orbit` and `.orbit-pill` do not rotate. Every 3 seconds JS picks a random pill and adds `.glare` for a faint gliding sheen (`@keyframes glare`).
 - Pills are generated dynamically in JS from `.skills .sk` (the **Tools & Stack** cards, excluding `Core`).
-- Each pill inherits its card's `--hue` pastel border (`applyPastelBorders('.sk', 72)` using `137.5°` golden-angle hue spacing) and smoothly scrolls to its matching Skills card on click (`scrollIntoView` + `.is-flash`).
+- Each pill inherits its card's `--hue` pastel border (`applyPastelBorders('.sk', 86)`). Cards use three hue groups: Data*/CRM = blue (`212`), GTM/Revenue = amber (`28`), the rest = violet (`275`). Clicking a pill smoothly scrolls to its matching Skills card (`scrollIntoView` + `.is-flash`).
 
 ### Portfolio Showcase (`#work`)
 - Driven by `SHOWCASE` and `PREVIEWS` (inline SVG illustrations) in `<script>`.
@@ -40,11 +40,8 @@ Single-page static site with **no build step, bundler, or npm dependencies**.
 
 ### Skills (`#skills`)
 - **Core strengths:** Standalone full-width `.sk.core-block` card above **What I work with**.
-- **What I work with (`Tools & Stack`):** 11 cards in a 2-column grid (`1fr 1fr`, `align-items: start`; 1 column `<= 720px`).
+- **What I work with (`Tools & Stack`):** 10 cards in a 2-column grid (`1fr 1fr`, `align-items: start`; 1 column `<= 720px`).
 - **Pill conventions:**
-  - First main pill of each card (`.sk h3 + .chips span:first-child`) has a light-purple border (`rgba(174, 152, 255, .58)`) and accented icon.
-  - `.sub` = secondary/supporting tool (faded muted text).
-  - `.sub.sub-red` = currently exploring/learning (soft muted red text: `Informatica`, `REST API`, `Salesloft`, `DealHub`).
   - `SKILL_ICONS` JS map injects a `14×14` SVG icon into every `.chips span`. **When adding or renaming a skill pill, add/update its key in `SKILL_ICONS` too.**
 
 ### Contact Modal & Email Delivery (`#contactModal`)
@@ -59,7 +56,7 @@ Single-page static site with **no build step, bundler, or npm dependencies**.
 ## 3. Pending / Future Updates
 
 1. **Streamlit links:** Social tile (`data-todo="streamlit"` in `#connect`) still points generically to `https://share.streamlit.io/`, and the `Streamlit apps` card in `SHOWCASE` is `Coming soon` without a `url`.
-2. **Exploring pills (`.sub-red`):** `Informatica`, `REST API`, `Salesloft`, and `DealHub` can be promoted to standard `.sub` or main pills as experience grows.
+2. **Exploring pills:** `Informatica`, `REST API`, `Salesloft`, and `DealHub` are shown as normal pills now. They can be split into a separate group later if needed.
 
 ---
 

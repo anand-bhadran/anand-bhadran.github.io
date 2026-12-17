@@ -18,6 +18,7 @@
   --ink:#1a1830; --muted:#524f63; --line:#d5cfc2;
   --accent:#4b2fd6; --accent-2:#ff9f43; --mint:#1fa88b; --accent-soft:#e3ddfb;
   --shadow:0 18px 40px -26px rgba(26,24,48,.4);
+  --glare:rgba(26,24,48,.08);
   --display:'Fraunces',Georgia,serif;
   --body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
@@ -28,6 +29,7 @@
     --ink:#f2f0ea; --muted:#b6b3c7; --line:#3b3952;
     --accent:#a493ff; --accent-2:#ffb066; --mint:#43c9a9; --accent-soft:#34305e;
     --shadow:0 18px 40px -26px rgba(0,0,0,.55);
+    --glare:rgba(255,255,255,.16);
   }
 }
 :root[data-theme="dark"]{
@@ -36,6 +38,7 @@
   --ink:#f2f0ea; --muted:#b6b3c7; --line:#3b3952;
   --accent:#a493ff; --accent-2:#ffb066; --mint:#43c9a9; --accent-soft:#34305e;
   --shadow:0 18px 40px -26px rgba(0,0,0,.55);
+  --glare:rgba(255,255,255,.16);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -137,18 +140,18 @@ button.tile{width:100%;font:inherit;text-align:left;cursor:pointer}
 :root[data-theme="dark"] .avatar{background:transparent;box-shadow:none;-webkit-mask-image:radial-gradient(circle,#000 72%,rgba(0,0,0,.78) 87%,transparent 100%);mask-image:radial-gradient(circle,#000 72%,rgba(0,0,0,.78) 87%,transparent 100%)}
 :root[data-theme="dark"] .avatar .avatar-light{display:none}
 :root[data-theme="dark"] .avatar .avatar-dark{display:block}
-.orbit{position:absolute;inset:0;z-index:5;animation:spin 450s linear infinite;pointer-events:none}
+.orbit{position:absolute;inset:0;z-index:5;pointer-events:none}
 .orbit > span{position:absolute;left:50%;top:50%;transform:rotate(var(--a)) translate(calc(min(460px,88vw)/2 - 12px)) rotate(calc(-1 * var(--a)))}
-.orbit-pill{display:inline-flex;align-items:center;gap:7px;translate:-50% -50%;animation:spinBack 450s linear infinite;white-space:nowrap;padding:8px 16px;border-radius:999px;background:var(--card);border:1.5px solid color-mix(in srgb,hsl(var(--hue,250),78%,68%) 72%,var(--line));color:var(--muted);font:700 13.5px var(--body);box-shadow:0 8px 20px -14px rgba(26,24,48,.5);cursor:pointer;pointer-events:auto;transition:scale .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}
-.orbit-pill i{font-style:normal;color:var(--accent);opacity:.68;font-size:13px;line-height:1}
-.orbit-pill:hover{color:var(--ink);font-weight:800;scale:1.08;border-color:hsl(var(--hue,250),82%,56%);box-shadow:0 0 0 3.5px color-mix(in srgb,hsl(var(--hue,250),82%,62%) 28%,transparent),0 8px 20px -14px rgba(26,24,48,.5)}
+.orbit-pill{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:7px;translate:-50% -50%;white-space:nowrap;padding:8px 16px;border-radius:999px;background:color-mix(in srgb,hsl(var(--hue,212),82%,66%) 8%,var(--card));border:1.5px solid color-mix(in srgb,hsl(var(--hue,212),82%,66%) 86%,var(--line));color:var(--muted);font:700 13.5px var(--body);box-shadow:0 8px 20px -14px rgba(26,24,48,.5);cursor:pointer;pointer-events:auto;transition:scale .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}
+.orbit-pill i{display:inline-grid;place-items:center;width:15px;height:15px;flex:none;font-style:normal;color:var(--accent);opacity:.68;font-size:14.5px;line-height:1}
+.orbit-pill:hover{color:color-mix(in srgb,var(--ink) 60%,var(--muted));font-weight:800;scale:1.03;background:color-mix(in srgb,hsl(var(--hue,212),82%,66%) 13%,var(--card));border-color:color-mix(in srgb,hsl(var(--hue,212),82%,66%) 94%,var(--line));box-shadow:0 0 0 2px color-mix(in srgb,hsl(var(--hue,212),82%,66%) 16%,transparent),0 8px 20px -14px rgba(26,24,48,.5)}
 .orbit-pill:hover i{opacity:.9}
+.orbit-pill::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 35%,var(--glare) 50%,transparent 65%);transform:translateX(-120%);opacity:0}
+.orbit-pill.glare::after{animation:glare 1.3s ease-out}
+@keyframes glare{0%{transform:translateX(-120%);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(120%);opacity:0}}
 .orbit-pill:focus-visible{border-radius:999px}
-.portrait:hover .orbit,.portrait:hover .orbit-pill{animation-play-state:paused}
 @media (max-width:520px){.orbit-pill{font-size:12px;padding:6px 12px}}
-@media (prefers-reduced-motion:reduce){.orbit,.orbit-pill{animation:none}.orbit-pill{transition:none}}
-@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-@keyframes spinBack{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
+@media (prefers-reduced-motion:reduce){.orbit-pill{transition:none}.orbit-pill.glare::after{animation:none}}
 
 /* KPI strip */
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:56px}
@@ -201,18 +204,15 @@ a.item:hover{transform:translateY(-4px);border-color:var(--accent)}
 .skills{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 @media (max-width:720px){.skills{grid-template-columns:1fr}}
 .sk{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px;scroll-margin-top:96px;transition:box-shadow .3s ease,transform .3s ease}
-.sk.is-flash{box-shadow:0 0 0 4px color-mix(in srgb,hsl(var(--hue,250),82%,62%) 30%,transparent),var(--shadow);transform:translateY(-2px)}
+.sk.is-flash{box-shadow:0 0 0 4px color-mix(in srgb,hsl(var(--hue,212),82%,62%) 34%,transparent),var(--shadow);transform:translateY(-2px)}
 .sk h3{font-size:1.1rem;font-family:var(--body);font-weight:800;letter-spacing:0;margin-bottom:14px;display:flex;align-items:center;gap:10px}
 .sk h3:last-child{margin-bottom:0}
-.sk h3 i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-style:normal;font-size:15px}
+.sk h3 i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);font-style:normal;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chips span{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
-.chips .chip-ico{width:14px;height:14px;flex:none;color:var(--muted);opacity:.55}
-.sk h3 + .chips span:first-child{border-color:rgba(174,152,255,.58)}
-.sk h3 + .chips span:first-child .chip-ico{color:var(--accent);opacity:.78}
+.chips .chip-ico{width:16px;height:16px;flex:none;color:var(--muted);opacity:.55}
 .chips span.sub{font-weight:600;color:var(--muted);opacity:.56}
 .chips span.sub .chip-ico{opacity:.72}
-.chips span.sub-red{color:color-mix(in srgb,#dc3545 26%,var(--muted));opacity:.50}
 
 .sk.core-block{margin-bottom:56px}
 .sec-head.sub-head{margin-bottom:34px}
@@ -281,11 +281,11 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
 
 <header class="nav">
   <div class="wrap">
-    <a class="mono" href="#top"><b>AB</b> Anand Bhadran</a>
+    <a class="mono" href="#top" aria-label="Anand Bhadran"><b>AB</b></a>
     <nav class="links" aria-label="Main">
+      <a href="#skills">Skills</a>
       <a href="#work">Portfolio</a>
       <a href="#route">Experience</a>
-      <a href="#skills">Skills</a>
       <a href="#life">Interests</a>
       <a href="#connect">Social</a>
       <button class="icon-btn mail-btn" type="button" aria-label="Email Anand" aria-expanded="false" aria-controls="contactModal" data-open-contact>
@@ -335,6 +335,46 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
       <div class="kpi reveal"><b>300+</b><small>qualified opportunities a month in net-new accounts, doubled</small></div>
       <div class="kpi reveal"><b>1,000+</b><small>reliable sales signals a month from M&amp;A and funding data</small></div>
       <div class="kpi reveal"><b>150+</b><small>events a year with automated lead routing</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Skills</span>
+      <h2>Core strengths</h2>
+    </div>
+    <div class="sk core-block reveal"><h3><i>◎</i>Core</h3><div class="chips"><span>Data Analysis &amp; Visualisation</span><span>Data Quality &amp; Migration</span><span>Data Governance</span><span>CRM Management</span><span>Reporting &amp; Dashboards</span><span>Sales &amp; GTM Analytics</span><span>Lead Routing</span><span>Workflow &amp; Automation</span></div></div>
+    <div class="sec-head sub-head reveal">
+      <span class="eyebrow">Tools &amp; Stack</span>
+      <h2>What I work with</h2>
+    </div>
+    <div class="skills">
+      <div class="sk reveal"><h3><i>⌘</i>Data Analysis</h3><div class="chips"><span>Advanced Excel</span><span>Pandas</span><span>NumPy</span></div></div>
+      <div class="sk reveal"><h3><i>❖</i>Data Governance</h3><div class="chips"><span>RingLead</span><span class="sub">Informatica</span></div></div>
+      <div class="sk reveal"><h3><i>⛁</i>Data sources</h3><div class="chips"><span>ZoomInfo</span><span>Cognism</span><span>Crunchbase</span><span>LinkedIn</span><span>Apollo</span><span>Clay</span><span>D&amp;B</span></div></div>
+      <div class="sk reveal"><h3><i>▥</i>Data Visualisation</h3><div class="chips"><span>Looker</span><span>Tableau</span><span>Power BI</span><span>Streamlit</span><span>Matplotlib</span></div></div>
+      <div class="sk reveal"><h3><i>▤</i>Database</h3><div class="chips"><span>SQL</span><span>PostgreSQL</span><span>Supabase</span><span>MongoDB</span><span>MySQL</span></div></div>
+      <div class="sk reveal"><h3><i>◈</i>CRM</h3><div class="chips"><span>Salesforce</span><span>HubSpot</span><span>Zoho</span></div></div>
+      <div class="sk reveal"><h3><i>⚙</i>GTM Automation</h3><div class="chips"><span>n8n</span><span>Outreach</span><span>Woodpecker</span><span>CloudTalk</span><span>Zapier</span></div></div>
+      <div class="sk reveal"><h3><i>◔</i>Revenue Operations</h3><div class="chips"><span>Gong</span><span class="sub">Salesloft</span><span class="sub">DealHub</span></div></div>
+      <div class="sk reveal"><h3><i>✦</i>AI</h3><div class="chips"><span>Claude</span><span>Gemini</span><span>Qwen</span><span>Claude Code</span><span>Antigravity CLI</span><span>LLM Studio</span></div></div>
+      <div class="sk reveal"><h3><i>⟨/⟩</i>Programming</h3><div class="chips"><span>Python</span><span>Vue JS</span><span>HTML/CSS</span><span>Jupyter</span><span>GitHub</span><span>Docker</span><span>AWS</span><span>Jira</span><span class="sub">REST API</span></div></div>
+    </div>
+    <div class="two">
+      <div class="list reveal"><h3>Certifications</h3><ul>
+        <li><span>Data Analyst in Python, Tableau, SQL &amp; ChatGPT</span><small>Udemy</small></li>
+        <li><span>Salesforce Admin</span><small>Udemy</small></li>
+        <li><span>Salesforce Data Architect</span><small>Udemy</small></li>
+        <li><span>HubSpot Sequences, Workflows &amp; Reporting for Sales</span><small>Udemy</small></li>
+        <li><span>Claude 101</span><small>Anthropic</small></li>
+        <li><span>RingLead</span><small>ZoomInfo</small></li>
+      </ul></div>
+      <div class="list reveal"><h3>Education</h3><ul>
+        <li><span>MBA, Marketing<br><small style="font-weight:600">School of Management &amp; Business Studies, MG University</small></span><small>2009 – 2011</small></li>
+        <li><span>B.Tech, Computer Science<br><small style="font-weight:600">Ilahia College of Engineering &amp; Technology</small></span><small>2005 – 2009</small></li>
+      </ul></div>
     </div>
   </div>
 </section>
@@ -396,48 +436,6 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
     </div>
   </div>
 </section>
-
-<section id="skills" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Skills</span>
-      <h2>Core strengths</h2>
-    </div>
-    <div class="sk core-block reveal"><h3><i>◎</i>Core</h3><div class="chips"><span>Data Analysis &amp; Visualisation</span><span>Data Quality &amp; Migration</span><span>Data Governance</span><span>CRM Management</span><span>Reporting &amp; Dashboards</span><span>Sales &amp; GTM Analytics</span><span>Lead Routing</span><span>Workflow &amp; Automation</span></div></div>
-    <div class="sec-head sub-head reveal">
-      <span class="eyebrow">Tools &amp; Stack</span>
-      <h2>What I work with</h2>
-    </div>
-    <div class="skills">
-      <div class="sk reveal"><h3><i>◈</i>CRM</h3><div class="chips"><span>Salesforce</span><span>HubSpot</span><span>Zoho</span></div></div>
-      <div class="sk reveal"><h3><i>⛁</i>Data sources</h3><div class="chips"><span>ZoomInfo</span><span>Cognism</span><span>Crunchbase</span><span>LinkedIn</span><span class="sub">Apollo</span><span class="sub">Clay</span><span class="sub">D&amp;B</span></div></div>
-      <div class="sk reveal"><h3><i>▥</i>Data Visualisation</h3><div class="chips"><span>Looker</span><span>Tableau</span><span>Power BI</span><span>Streamlit</span><span>Matplotlib</span></div></div>
-      <div class="sk reveal"><h3><i>⌘</i>Analysis</h3><div class="chips"><span>Advanced Excel</span><span>Pandas</span><span>NumPy</span></div></div>
-      <div class="sk reveal"><h3><i>▤</i>Database</h3><div class="chips"><span>SQL</span><span>PostgreSQL</span><span>Supabase</span><span class="sub">MongoDB</span><span class="sub">MySQL</span></div></div>
-      <div class="sk reveal"><h3><i>⟨/⟩</i>Coding</h3><div class="chips"><span>Python</span><span>Vue JS</span><span class="sub">HTML/CSS</span><span class="sub">Jupyter</span><span class="sub">GitHub</span><span class="sub">Docker</span><span class="sub">AWS</span><span class="sub">Jira</span><span class="sub sub-red">REST API</span></div></div>
-      <div class="sk reveal"><h3><i>✦</i>AI</h3><div class="chips"><span>Claude</span><span>Gemini</span><span>Qwen</span><span class="sub">Claude Code</span><span class="sub">Antigravity CLI</span><span class="sub">LLM Studio</span></div></div>
-      <div class="sk reveal"><h3><i>⚙</i>GTM Automation</h3><div class="chips"><span>n8n</span><span class="sub">Zapier</span></div></div>
-      <div class="sk reveal"><h3><i>↗</i>Outbound</h3><div class="chips"><span>Outreach</span><span>Woodpecker</span><span>CloudTalk</span></div></div>
-      <div class="sk reveal"><h3><i>❖</i>Data Governance</h3><div class="chips"><span>RingLead</span><span class="sub sub-red">Informatica</span></div></div>
-      <div class="sk reveal"><h3><i>◔</i>Revenue Analysis</h3><div class="chips"><span>Gong</span><span class="sub sub-red">Salesloft</span><span class="sub sub-red">DealHub</span></div></div>
-    </div>
-    <div class="two">
-      <div class="list reveal"><h3>Certifications</h3><ul>
-        <li><span>Data Analyst in Python, Tableau, SQL &amp; ChatGPT</span><small>Udemy</small></li>
-        <li><span>Salesforce Admin</span><small>Udemy</small></li>
-        <li><span>Salesforce Data Architect</span><small>Udemy</small></li>
-        <li><span>HubSpot Sequences, Workflows &amp; Reporting for Sales</span><small>Udemy</small></li>
-        <li><span>Claude 101</span><small>Anthropic</small></li>
-        <li><span>RingLead</span><small>ZoomInfo</small></li>
-      </ul></div>
-      <div class="list reveal"><h3>Education</h3><ul>
-        <li><span>MBA, Marketing<br><small style="font-weight:600">School of Management &amp; Business Studies, MG University</small></span><small>2009 – 2011</small></li>
-        <li><span>B.Tech, Computer Science<br><small style="font-weight:600">Ilahia College of Engineering &amp; Technology</small></span><small>2005 – 2009</small></li>
-      </ul></div>
-    </div>
-  </div>
-</section>
-
 
 <section class="life" id="life">
   <div class="wrap">
@@ -766,18 +764,21 @@ var PREVIEWS = {
   addEventListener('resize', spy);
   spy();
 
-  /* soft pastel borders (distinct hues) for Skills cards */
+  /* soft pastel borders for Skills cards, in three colour groups:
+     1) Data* and CRM (blue), 2) GTM and Revenue (amber), 3) the rest (violet) */
   function applyPastelBorders(selector, mix){
     var nodes = Array.prototype.slice.call(document.querySelectorAll(selector));
-    var base = Math.floor(Math.random() * 360);
-    nodes.forEach(function(el, i){
-      var hue = Math.round(base + i * 137.5) % 360;
+    nodes.forEach(function(el){
+      var h3 = el.querySelector('h3');
+      var title = h3 ? (h3.lastChild ? h3.lastChild.textContent : h3.textContent).trim() : '';
+      var hue = /^(Data|CRM)/i.test(title) ? 212 : /^(GTM|Revenue)/i.test(title) ? 28 : 275;
       el.dataset.hue = hue;
       el.style.setProperty('--hue', hue);
-      el.style.borderColor = 'color-mix(in srgb, hsl(' + hue + ', 78%, 68%) ' + mix + '%, var(--line))';
+      el.style.borderColor = 'color-mix(in srgb, hsl(' + hue + ', 82%, 66%) ' + mix + '%, var(--line))';
+      if(!el.classList.contains('core-block')) el.style.background = 'color-mix(in srgb, hsl(' + hue + ', 82%, 66%) 8%, var(--card))';
     });
   }
-  applyPastelBorders('.sk', 72);
+  applyPastelBorders('.sk', 86);
 
   /* subtle representative icon on each skill pill */
   var SKILL_ICONS = {
@@ -876,6 +877,20 @@ var PREVIEWS = {
       holder.appendChild(btn);
       orbitEl.appendChild(holder);
     });
+    if(!reduceMotion){
+      var orbitPills = Array.prototype.slice.call(orbitEl.querySelectorAll('.orbit-pill'));
+      var lastPill = null;
+      setInterval(function(){
+        if(!orbitPills.length) return;
+        var pill = orbitPills[Math.floor(Math.random() * orbitPills.length)];
+        if(orbitPills.length > 1 && pill === lastPill) pill = orbitPills[(orbitPills.indexOf(pill) + 1) % orbitPills.length];
+        lastPill = pill;
+        pill.classList.remove('glare');
+        void pill.offsetWidth;   /* restart the sweep if the same pill is picked twice */
+        pill.classList.add('glare');
+        setTimeout(function(){ pill.classList.remove('glare'); }, 1400);
+      }, 3000);
+    }
   }
 
   /* gentle reveals as you scroll */

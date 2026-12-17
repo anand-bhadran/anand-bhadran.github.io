@@ -14,28 +14,28 @@
    the experience drawn as a journey with stops, and a showcase grid built from a simple list. */
 :root{
   color-scheme: light;
-  --paper:#f7f5f0; --paper-2:#efece4; --card:#ffffff;
-  --ink:#1a1830; --muted:#5d5a6e; --line:#e3dfd6;
-  --accent:#4b2fd6; --accent-2:#ff9f43; --mint:#1fa88b; --accent-soft:#ece8ff;
-  --shadow:0 18px 40px -26px rgba(26,24,48,.45);
+  --paper:#ece8df; --paper-2:#e2ddd2; --card:#f4f1ea;
+  --ink:#1a1830; --muted:#524f63; --line:#d5cfc2;
+  --accent:#4b2fd6; --accent-2:#ff9f43; --mint:#1fa88b; --accent-soft:#e3ddfb;
+  --shadow:0 18px 40px -26px rgba(26,24,48,.4);
   --display:'Fraunces',Georgia,serif;
   --body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     color-scheme: dark;
-    --paper:#14131f; --paper-2:#1b1a29; --card:#201f30;
-    --ink:#f2f0ea; --muted:#a9a6b8; --line:#2f2d42;
-    --accent:#9a87ff; --accent-2:#ffb066; --mint:#43c9a9; --accent-soft:#2a2650;
-    --shadow:0 18px 40px -26px rgba(0,0,0,.8);
+    --paper:#1d1c2b; --paper-2:#242336; --card:#2a293e;
+    --ink:#f2f0ea; --muted:#b6b3c7; --line:#3b3952;
+    --accent:#a493ff; --accent-2:#ffb066; --mint:#43c9a9; --accent-soft:#34305e;
+    --shadow:0 18px 40px -26px rgba(0,0,0,.55);
   }
 }
 :root[data-theme="dark"]{
   color-scheme: dark;
-  --paper:#14131f; --paper-2:#1b1a29; --card:#201f30;
-  --ink:#f2f0ea; --muted:#a9a6b8; --line:#2f2d42;
-  --accent:#9a87ff; --accent-2:#ffb066; --mint:#43c9a9; --accent-soft:#2a2650;
-  --shadow:0 18px 40px -26px rgba(0,0,0,.8);
+  --paper:#1d1c2b; --paper-2:#242336; --card:#2a293e;
+  --ink:#f2f0ea; --muted:#b6b3c7; --line:#3b3952;
+  --accent:#a493ff; --accent-2:#ffb066; --mint:#43c9a9; --accent-soft:#34305e;
+  --shadow:0 18px 40px -26px rgba(0,0,0,.55);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -64,23 +64,45 @@ section{padding:96px 0}
 .links > a{padding:7px 13px;border-radius:999px;transition:background .3s ease,color .3s ease}
 .links > a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 4%,transparent)}
 .links > a.active{color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}   /* the section being viewed */
-.links .mail{margin-left:10px}
+.links .mail-btn{margin-left:10px}
 .icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .icon-btn:hover{border-color:var(--accent);color:var(--accent)}
-.mail{position:relative;z-index:20}                 /* its menu opens above the cards and tiles around it */
-.mail-menu{position:absolute;right:0;top:calc(100% + 10px);width:250px;padding:10px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);display:grid;gap:4px}
-.mail-menu[hidden]{display:none}
-.mail-addr{padding:6px 10px 8px;font-size:13.5px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--line);margin-bottom:4px;word-break:break-all}
-.mail-act{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border-radius:10px;border:0;background:none;color:var(--ink);font:700 14.5px var(--body);text-decoration:none;cursor:pointer;text-align:left}
-.mail-act:hover{background:var(--paper-2);color:var(--accent)}
-.links a.mail-act{display:flex;color:var(--ink)}
-.mail-tile .tile{width:100%;font:inherit;text-align:left;cursor:pointer}
-.mail-menu.up{top:auto;bottom:calc(100% + 10px);left:0;right:auto}
+button.tile{width:100%;font:inherit;text-align:left;cursor:pointer}
 .btn.btn-round{width:50px;padding:0;justify-content:center;cursor:pointer}
 .btn.btn-round svg{flex:none}
 .btn.btn-round:hover{border-color:var(--accent);color:var(--accent)}
-.mail-menu.down-left{left:0;right:auto}
 @media (max-width:760px){.links a{display:none}}
+
+/* ---------- contact modal ---------- */
+.cmodal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(15,14,26,.58);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}
+.cmodal-backdrop[hidden]{display:none}
+.cmodal{width:100%;max-width:440px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:24px 24px 22px;box-shadow:var(--shadow);position:relative}
+.cmodal-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.cmodal-title-wrap{display:flex;align-items:center;gap:10px}
+.cmodal-ico{width:36px;height:36px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.cmodal h2{font-size:1.35rem;font-weight:700;line-height:1.2}
+.cmodal-sub{font-size:14px;color:var(--muted);margin-top:3px;line-height:1.4}
+.cmodal-close{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;flex:none;transition:border-color .16s ease,color .16s ease}
+.cmodal-close:hover{border-color:var(--accent);color:var(--ink)}
+.cmodal-copy{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;margin-bottom:14px;border-radius:12px;background:var(--paper-2);border:1px solid var(--line)}
+.cmodal-addr{font-size:13.5px;font-weight:700;color:var(--muted);word-break:break-all}
+.cmodal-copy-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px var(--body);cursor:pointer;flex:none;transition:border-color .16s ease,color .16s ease}
+.cmodal-copy-btn:hover{border-color:var(--accent);color:var(--accent)}
+.cmodal-form{display:grid;gap:12px}
+.cmodal-honey{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.cmodal-field{display:grid;gap:5px}
+.cmodal-field label{font-size:13.5px;font-weight:700;color:var(--muted)}
+.cmodal-field input,.cmodal-field textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink);font:inherit;font-size:15px;transition:border-color .16s ease,box-shadow .16s ease}
+.cmodal-field input::placeholder,.cmodal-field textarea::placeholder{color:var(--muted);opacity:.72}
+.cmodal-field textarea{min-height:108px;resize:vertical;line-height:1.5}
+.cmodal-field input:focus,.cmodal-field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+.cmodal-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;flex-wrap:wrap}
+.cmodal-status{font-size:13.5px;color:var(--muted);min-height:1.2em;flex:1}
+.cmodal-status.is-ok{color:var(--mint);font-weight:700}
+.cmodal-status.is-err{color:#e04848;font-weight:700}
+.cmodal-submit{min-height:42px;padding:0 20px;border-radius:999px;border:0;background:linear-gradient(100deg,#6c5ce7,#4b2fd6);color:#fff;font:700 15px var(--body);cursor:pointer;box-shadow:0 10px 24px -12px rgba(75,47,214,.75);transition:transform .16s ease,opacity .16s ease}
+.cmodal-submit:hover:not(:disabled){transform:translateY(-1px)}
+.cmodal-submit:disabled{opacity:.65;cursor:not-allowed}
 
 /* ---------- hero ---------- */
 .hero{padding:72px 0 64px;position:relative}
@@ -101,14 +123,30 @@ section{padding:96px 0}
 .meta span{display:inline-flex;align-items:center;gap:7px}
 
 /* the portrait: an illustrated avatar, tools in a slow orbit */
-.portrait{position:relative;justify-self:center;width:min(420px,88vw);aspect-ratio:1}
+.portrait{position:relative;justify-self:center;width:min(460px,88vw);aspect-ratio:1}
 .portrait .halo{position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle at 50% 40%,var(--accent-soft),transparent 70%)}
 .portrait .ring{position:absolute;inset:4%;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--accent) 35%,transparent)}
-.avatar{position:absolute;inset:16%;border-radius:50%;overflow:hidden;box-shadow:var(--shadow);background:#f3f1ec}
+.avatar{position:absolute;inset:16%;border-radius:50%;overflow:hidden;box-shadow:var(--shadow);background:#eae6dd}
 .avatar img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 40%}
-.orbit{position:absolute;inset:0;animation:spin 450s linear infinite}
-.orbit span{position:absolute;left:50%;top:50%;transform:rotate(var(--a)) translate(calc(min(420px,88vw)/2 - 18px)) rotate(calc(-1 * var(--a)))}
-.orbit span b{display:inline-block;translate:-50% -50%;animation:spinBack 450s linear infinite;white-space:nowrap;padding:7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:800;box-shadow:0 8px 20px -14px rgba(26,24,48,.5)}
+.avatar .avatar-dark{display:none}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .avatar{background:transparent;box-shadow:none;-webkit-mask-image:radial-gradient(circle,#000 72%,rgba(0,0,0,.78) 87%,transparent 100%);mask-image:radial-gradient(circle,#000 72%,rgba(0,0,0,.78) 87%,transparent 100%)}
+  :root:not([data-theme="light"]) .avatar .avatar-light{display:none}
+  :root:not([data-theme="light"]) .avatar .avatar-dark{display:block}
+}
+:root[data-theme="dark"] .avatar{background:transparent;box-shadow:none;-webkit-mask-image:radial-gradient(circle,#000 72%,rgba(0,0,0,.78) 87%,transparent 100%);mask-image:radial-gradient(circle,#000 72%,rgba(0,0,0,.78) 87%,transparent 100%)}
+:root[data-theme="dark"] .avatar .avatar-light{display:none}
+:root[data-theme="dark"] .avatar .avatar-dark{display:block}
+.orbit{position:absolute;inset:0;z-index:5;animation:spin 450s linear infinite;pointer-events:none}
+.orbit > span{position:absolute;left:50%;top:50%;transform:rotate(var(--a)) translate(calc(min(460px,88vw)/2 - 12px)) rotate(calc(-1 * var(--a)))}
+.orbit-pill{display:inline-flex;align-items:center;gap:7px;translate:-50% -50%;animation:spinBack 450s linear infinite;white-space:nowrap;padding:8px 16px;border-radius:999px;background:var(--card);border:1.5px solid color-mix(in srgb,hsl(var(--hue,250),78%,68%) 72%,var(--line));color:var(--muted);font:700 13.5px var(--body);box-shadow:0 8px 20px -14px rgba(26,24,48,.5);cursor:pointer;pointer-events:auto;transition:scale .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}
+.orbit-pill i{font-style:normal;color:var(--accent);opacity:.68;font-size:13px;line-height:1}
+.orbit-pill:hover{color:var(--ink);font-weight:800;scale:1.08;border-color:hsl(var(--hue,250),82%,56%);box-shadow:0 0 0 3.5px color-mix(in srgb,hsl(var(--hue,250),82%,62%) 28%,transparent),0 8px 20px -14px rgba(26,24,48,.5)}
+.orbit-pill:hover i{opacity:.9}
+.orbit-pill:focus-visible{border-radius:999px}
+.portrait:hover .orbit,.portrait:hover .orbit-pill{animation-play-state:paused}
+@media (max-width:520px){.orbit-pill{font-size:12px;padding:6px 12px}}
+@media (prefers-reduced-motion:reduce){.orbit,.orbit-pill{animation:none}.orbit-pill{transition:none}}
 @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 @keyframes spinBack{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
 
@@ -160,13 +198,24 @@ a.item:hover{transform:translateY(-4px);border-color:var(--accent)}
 .route-end::before{content:"";position:absolute;left:calc(var(--x) - var(--pad) - 11px);top:2px;width:22px;height:22px;border-radius:7px;background:var(--ink)}
 
 /* ---------- skills ---------- */
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.sk{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media (max-width:720px){.skills{grid-template-columns:1fr}}
+.sk{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px;scroll-margin-top:96px;transition:box-shadow .3s ease,transform .3s ease}
+.sk.is-flash{box-shadow:0 0 0 4px color-mix(in srgb,hsl(var(--hue,250),82%,62%) 30%,transparent),var(--shadow);transform:translateY(-2px)}
 .sk h3{font-size:1.1rem;font-family:var(--body);font-weight:800;letter-spacing:0;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.sk h3:last-child{margin-bottom:0}
 .sk h3 i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-style:normal;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
-.chips span{font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
+.chips span{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
+.chips .chip-ico{width:14px;height:14px;flex:none;color:var(--muted);opacity:.55}
+.sk h3 + .chips span:first-child{border-color:rgba(174,152,255,.58)}
+.sk h3 + .chips span:first-child .chip-ico{color:var(--accent);opacity:.78}
+.chips span.sub{font-weight:600;color:var(--muted);opacity:.56}
+.chips span.sub .chip-ico{opacity:.72}
+.chips span.sub-red{color:color-mix(in srgb,#dc3545 26%,var(--muted));opacity:.50}
 
+.sk.core-block{margin-bottom:56px}
+.sec-head.sub-head{margin-bottom:34px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
 @media (max-width:820px){.two{grid-template-columns:1fr}}
 .list{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px}
@@ -239,18 +288,9 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
       <a href="#skills">Skills</a>
       <a href="#life">Interests</a>
       <a href="#connect">Social</a>
-      <div class="mail">
-        <button class="icon-btn mail-btn" type="button" aria-label="Email Anand" aria-expanded="false" aria-controls="mail-menu">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
-        </button>
-        <div class="mail-menu" id="mail-menu" hidden>
-          <p class="mail-addr" data-email-text></p>
-          <a class="mail-act" data-email-link href="#">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Write an email</a>
-          <button class="mail-act" type="button" data-email-copy>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> <span>Copy address</span></button>
-        </div>
-      </div>
+      <button class="icon-btn mail-btn" type="button" aria-label="Email Anand" aria-expanded="false" aria-controls="contactModal" data-open-contact>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+      </button>
       <button class="icon-btn theme-btn" type="button" aria-label="Switch light or dark">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
@@ -265,23 +305,14 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
       <span class="status"><i></i> Open to CRM &amp; Data Operations roles</span>
       <h1>Anand<br><em>Bhadran</em></h1>
       <p class="role">CRM &amp; Data Operations Analyst</p>
-      <p class="lede">I keep GTM data clean, routed and reported, so Marketing, Events, Partnerships and Sales teams can trust what they see. Most recently at Deel; on the side, I build dashboards and apps like Easy Nav.</p>
+      <p class="lede">I keep GTM data clean, routed and reported, so Marketing, Events, Partnerships and Sales teams can trust what they see. Most recently at Deel; on the side, I build dashboards and apps like Easy Nav and Easy Feed.</p>
       <div class="cta">
         <a class="btn btn-dark" href="#work">Portfolio
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-line" href="https://www.linkedin.com/in/anandbhadran" target="_blank" rel="noopener">LinkedIn</a>
-        <div class="mail mail-cta">
-          <button class="btn btn-line btn-round mail-btn" type="button" aria-label="Email Anand" aria-expanded="false" aria-controls="mail-menu-3">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
-          </button>
-          <div class="mail-menu down-left" id="mail-menu-3" hidden>
-            <p class="mail-addr" data-email-text></p>
-            <a class="mail-act" data-email-link href="#">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Write an email</a>
-            <button class="mail-act" type="button" data-email-copy>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> <span>Copy address</span></button>
-          </div>
-        </div>
+        <button class="btn btn-line btn-round mail-btn" type="button" aria-label="Email Anand" aria-expanded="false" aria-controls="contactModal" data-open-contact>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+        </button>
       </div>
       <div class="meta">
         <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Kochi, Kerala, India</span>
@@ -292,18 +323,10 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
     <div class="portrait">
       <div class="halo" aria-hidden="true"></div><div class="ring" aria-hidden="true"></div>
       <div class="avatar">
-        <img src="assets/avatar.jpg" alt="An illustrated 3D portrait of Anand Bhadran" width="800" height="800">
+        <img class="avatar-light" src="assets/avatar.jpg" alt="An illustrated 3D portrait of Anand Bhadran" width="800" height="800">
+        <img class="avatar-dark" src="assets/avatar-dark.jpg" alt="An illustrated 3D portrait of Anand Bhadran" width="800" height="800">
       </div>
-      <div class="orbit" aria-hidden="true">
-        <span style="--a:-90deg"><b>Salesforce</b></span>
-        <span style="--a:-45deg"><b>Looker</b></span>
-        <span style="--a:0deg"><b>SQL</b></span>
-        <span style="--a:45deg"><b>Python</b></span>
-        <span style="--a:90deg"><b>Tableau</b></span>
-        <span style="--a:135deg"><b>HubSpot</b></span>
-        <span style="--a:180deg"><b>Streamlit</b></span>
-        <span style="--a:225deg"><b>Claude Code</b></span>
-      </div>
+      <div class="orbit"></div>
     </div>
   </div>
 
@@ -378,13 +401,25 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">Skills</span>
+      <h2>Core strengths</h2>
+    </div>
+    <div class="sk core-block reveal"><h3><i>◎</i>Core</h3><div class="chips"><span>Data Analysis &amp; Visualisation</span><span>Data Quality &amp; Migration</span><span>Data Governance</span><span>CRM Management</span><span>Reporting &amp; Dashboards</span><span>Sales &amp; GTM Analytics</span><span>Lead Routing</span><span>Workflow &amp; Automation</span></div></div>
+    <div class="sec-head sub-head reveal">
+      <span class="eyebrow">Tools &amp; Stack</span>
       <h2>What I work with</h2>
     </div>
     <div class="skills">
-      <div class="sk reveal"><h3><i>◎</i>Core</h3><div class="chips"><span>Data Analysis &amp; Visualisation</span><span>Data Quality</span><span>Data Governance</span><span>Data Migration</span><span>CRM Management</span><span>Reporting &amp; Dashboards</span><span>Sales &amp; GTM Analytics</span><span>Lead Routing</span><span>Workflow &amp; Automation</span></div></div>
-      <div class="sk reveal"><h3><i>⛁</i>CRM &amp; data sources</h3><div class="chips"><span>Salesforce</span><span>HubSpot</span><span>Zoho</span><span>RingLead</span><span>ZoomInfo</span><span>Cognism</span><span>Crunchbase</span><span>D&amp;B</span></div></div>
-      <div class="sk reveal"><h3><i>▥</i>Reporting &amp; visualisation</h3><div class="chips"><span>Looker</span><span>Tableau</span><span>Power BI</span><span>Advanced Excel</span></div></div>
-      <div class="sk reveal"><h3><i>⌘</i>Analysis &amp; AI</h3><div class="chips"><span>SQL</span><span>Python</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Streamlit</span><span>Claude</span><span>Claude Code</span></div></div>
+      <div class="sk reveal"><h3><i>◈</i>CRM</h3><div class="chips"><span>Salesforce</span><span>HubSpot</span><span>Zoho</span></div></div>
+      <div class="sk reveal"><h3><i>⛁</i>Data sources</h3><div class="chips"><span>ZoomInfo</span><span>Cognism</span><span>Crunchbase</span><span>LinkedIn</span><span class="sub">Apollo</span><span class="sub">Clay</span><span class="sub">D&amp;B</span></div></div>
+      <div class="sk reveal"><h3><i>▥</i>Data Visualisation</h3><div class="chips"><span>Looker</span><span>Tableau</span><span>Power BI</span><span>Streamlit</span><span>Matplotlib</span></div></div>
+      <div class="sk reveal"><h3><i>⌘</i>Analysis</h3><div class="chips"><span>Advanced Excel</span><span>Pandas</span><span>NumPy</span></div></div>
+      <div class="sk reveal"><h3><i>▤</i>Database</h3><div class="chips"><span>SQL</span><span>PostgreSQL</span><span>Supabase</span><span class="sub">MongoDB</span><span class="sub">MySQL</span></div></div>
+      <div class="sk reveal"><h3><i>⟨/⟩</i>Coding</h3><div class="chips"><span>Python</span><span>Vue JS</span><span class="sub">HTML/CSS</span><span class="sub">Jupyter</span><span class="sub">GitHub</span><span class="sub">Docker</span><span class="sub">AWS</span><span class="sub">Jira</span><span class="sub sub-red">REST API</span></div></div>
+      <div class="sk reveal"><h3><i>✦</i>AI</h3><div class="chips"><span>Claude</span><span>Gemini</span><span>Qwen</span><span class="sub">Claude Code</span><span class="sub">Antigravity CLI</span><span class="sub">LLM Studio</span></div></div>
+      <div class="sk reveal"><h3><i>⚙</i>GTM Automation</h3><div class="chips"><span>n8n</span><span class="sub">Zapier</span></div></div>
+      <div class="sk reveal"><h3><i>↗</i>Outbound</h3><div class="chips"><span>Outreach</span><span>Woodpecker</span><span>CloudTalk</span></div></div>
+      <div class="sk reveal"><h3><i>❖</i>Data Governance</h3><div class="chips"><span>RingLead</span><span class="sub sub-red">Informatica</span></div></div>
+      <div class="sk reveal"><h3><i>◔</i>Revenue Analysis</h3><div class="chips"><span>Gong</span><span class="sub sub-red">Salesloft</span><span class="sub sub-red">DealHub</span></div></div>
     </div>
     <div class="two">
       <div class="list reveal"><h3>Certifications</h3><ul>
@@ -435,7 +470,7 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
           <div class="art"><img src="assets/travel.jpg" alt="A white car parked by the road beside green tea hills in South India" width="1100" height="512" loading="lazy"></div>
           <div class="lbody">
             <span class="tag">Travel</span>
-            <h3>South India, by road and rail</h3>
+            <h3>Road and Rail</h3>
             <p>I travel a lot across South India, on road trips in my car and on long train rides, sometimes with my wife and sometimes solo.</p>
             <div class="facts"><span class="pin">Bengaluru</span><span class="pin">Chennai</span><span class="pin">Munnar</span></div>
           </div>
@@ -455,23 +490,58 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
       <a class="tile reveal" href="https://www.linkedin.com/in/anandbhadran" target="_blank" rel="noopener"><i style="background:#0a66c2"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.2 1.5-2.2 2.9V21h-4z"/></svg></i><span><b>LinkedIn</b><small>Career and updates</small></span></a>
       <a class="tile reveal" href="https://public.tableau.com/app/profile/anand.b3594" target="_blank" rel="noopener"><i style="background:#e97627"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M11 2h2v4h4v2h-4v4h-2V8H7V6h4zM4 12h1.5v2.5H8V16H5.5v2.5H4V16H1.5v-1.5H4zM19 12h1.5v2.5H23V16h-2.5v2.5H19V16h-2.5v-1.5H19zM11.2 16h1.6v2.4h2.4V20h-2.4v2.4h-1.6V20H8.8v-1.6h2.4z"/></svg></i><span><b>Tableau Public</b><small>Published dashboards</small></span></a>
       <a class="tile reveal" href="https://share.streamlit.io/" target="_blank" rel="noopener" data-todo="streamlit"><i style="background:#ff4b4b"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 3 2 20h20zm0 5 5.5 9.5h-11z"/></svg></i><span><b>Streamlit</b><small>Python apps</small></span></a>
-      <a class="tile reveal" href="https://anand-bhadran.github.io/easy-nav/" target="_blank" rel="noopener"><i style="background:#ffffff"><svg width="24" height="24" viewBox="0 0 100 100"><path d="M27 40Q50 92 73 40" fill="none" stroke="#19a8a6" stroke-width="11" stroke-linecap="round"/><circle cx="27" cy="36" r="10" fill="#19a8a6"/><circle cx="73" cy="36" r="10" fill="#8ed33f"/></svg></i><span><b>Easy Nav</b><small>My navigation app</small></span></a>
+      <a class="tile reveal" href="https://easynavapp.com" target="_blank" rel="noopener"><i style="background:#ffffff"><svg width="24" height="24" viewBox="0 0 100 100"><path d="M27 40Q50 92 73 40" fill="none" stroke="#19a8a6" stroke-width="11" stroke-linecap="round"/><circle cx="27" cy="36" r="10" fill="#19a8a6"/><circle cx="73" cy="36" r="10" fill="#8ed33f"/></svg></i><span><b>Easy Nav</b><small>My navigation app</small></span></a>
+      <a class="tile reveal" href="https://feed.easynavapp.com" target="_blank" rel="noopener"><i style="background:#ffffff"><svg width="24" height="24" viewBox="0 0 100 100"><path d="M22 30H54M22 44H68" fill="none" stroke="#2e8b57" stroke-width="7" stroke-linecap="round" opacity=".32"/><path d="M18 68Q48 40 78 65" fill="none" stroke="#0a6b70" stroke-width="11" stroke-linecap="round"/></svg></i><span><b>Easy Feed</b><small>Calm social extension</small></span></a>
       <a class="tile reveal" href="https://github.com/anand-bhadran" target="_blank" rel="noopener"><i style="background:#2b2a3d"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></i><span><b>GitHub</b><small>Code behind the projects</small></span></a>
       <a class="tile reveal" href="https://www.youtube.com/@AnandConsole" target="_blank" rel="noopener"><i style="background:#ff0033"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9L15.5 12z"/></svg></i><span><b>Anand Console</b><small>YouTube gameplay channel</small></span></a>
-      <div class="mail mail-tile reveal">
-        <button class="tile mail-btn" type="button" aria-expanded="false" aria-controls="mail-menu-2"><i style="background:#6c5ce7"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></i><span><b>Email</b><small>Write or copy my address</small></span></button>
-        <div class="mail-menu up" id="mail-menu-2" hidden>
-          <p class="mail-addr" data-email-text></p>
-          <a class="mail-act" data-email-link href="#">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Write an email</a>
-          <button class="mail-act" type="button" data-email-copy>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> <span>Copy address</span></button>
-        </div>
-      </div>
+      <button class="tile reveal mail-btn" type="button" aria-expanded="false" aria-controls="contactModal" data-open-contact><i style="background:#6c5ce7"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></i><span><b>Email</b><small>Write or copy my email id</small></span></button>
     </div>
   </div>
 </section>
 </main>
+
+<div class="cmodal-backdrop" id="contactModal" hidden role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+  <div class="cmodal">
+    <div class="cmodal-hd">
+      <div class="cmodal-title-wrap">
+        <span class="cmodal-ico" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
+        </span>
+        <div>
+          <h2 id="contactTitle">Contact Anand</h2>
+          <p class="cmodal-sub">Send a message straight to my inbox.</p>
+        </div>
+      </div>
+      <button type="button" class="cmodal-close" id="contactClose" aria-label="Close contact form">&times;</button>
+    </div>
+    <div class="cmodal-copy">
+      <span class="cmodal-addr" data-email-text></span>
+      <button type="button" class="cmodal-copy-btn" data-email-copy>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        <span>Copy email id</span>
+      </button>
+    </div>
+    <form class="cmodal-form" id="contactForm">
+      <input class="cmodal-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="cmodal-field">
+        <label for="contactName">Name</label>
+        <input id="contactName" name="name" type="text" required maxlength="80" placeholder="Your name" autocomplete="name">
+      </div>
+      <div class="cmodal-field">
+        <label for="contactEmail">Your email</label>
+        <input id="contactEmail" name="email" type="email" required maxlength="140" placeholder="you@example.com" autocomplete="email">
+      </div>
+      <div class="cmodal-field">
+        <label for="contactMessage">Message</label>
+        <textarea id="contactMessage" name="message" required maxlength="2000" placeholder="Write your message..."></textarea>
+      </div>
+      <div class="cmodal-foot">
+        <span class="cmodal-status" id="contactStatus" aria-live="polite"></span>
+        <button type="submit" class="cmodal-submit" id="contactSubmit">Send message</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <footer>
   <div class="wrap">
@@ -482,15 +552,18 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
 <script>
 /* ===== The showcase. To add a dashboard or app, add one entry to this list =====
    kind:    shown above the title (also used for the filter buttons)
-   preview: 'easynav' | 'tableau' | 'streamlit' | 'youtube' | 'chart' (a ready-made picture)
+   preview: 'easyfeed' | 'easynav' | 'tableau' | 'streamlit' | 'youtube' | 'chart' (a ready-made picture)
    url:     where the card goes (leave out for "coming soon")
    badge:   a small label on the picture, e.g. 'Live', 'In testing', 'Coming soon'            */
 var SHOWCASE = [
-  { title:'Easy Nav', kind:'App', badge:'In testing', preview:'easynav', url:'https://anand-bhadran.github.io/easy-nav/',
+  { title:'Easy Nav', kind:'App', preview:'easynav', url:'https://easynavapp.com',
     text:'A calm, clutter-free map with custom routes, events and social sharing. Includes an admin panel with a custom SQL editor on a cloud PostgreSQL database. Built with Vue and Python; in limited testing on Android.',
     tags:['Vue','Python','PostgreSQL','SQL','Android'] },
-  { title:'Sales Performance Dashboards', kind:'Dashboard', badge:'Live', preview:'tableau', url:'https://public.tableau.com/app/profile/anand.b3594',
-    text:'Rep performance, territory and monthly trend analysis across three retail datasets, published on Tableau Public.',
+  { title:'Easy Feed', kind:'Extension', preview:'easyfeed', url:'https://feed.easynavapp.com',
+    text:'A privacy-first web productivity tool that filters distracting feeds on X, LinkedIn, Facebook and Instagram. Backed by a custom dashboard for analytics, users and feedback. Built with JavaScript for Chrome and Firefox.',
+    tags:['JavaScript','Chrome','Firefox','Analytics'] },
+  { title:'Sales Dashboards', kind:'Dashboard', preview:'tableau', url:'https://public.tableau.com/app/profile/anand.b3594',
+    text:'Rep, territory and monthly trend analysis across three retail datasets, published on Tableau Public.',
     tags:['Tableau','Sales analytics','Territories'] },
   { title:'Streamlit apps', kind:'App', badge:'Coming soon', preview:'streamlit',
     text:'Interactive Python dashboards built with Pandas and Streamlit: data quality checks and GTM metrics you can explore.',
@@ -499,6 +572,17 @@ var SHOWCASE = [
 
 /* the little pictures on each card, drawn in SVG */
 var PREVIEWS = {
+  easyfeed: '<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#f3f7f6"/>' +
+    '<rect x="14" y="14" width="184" height="172" rx="12" fill="#fff" stroke="#dce5e3"/>' +
+    '<g fill="#171923"><circle cx="32" cy="34" r="9" fill="#0a6b70" opacity=".25"/><rect x="48" y="28" width="76" height="6" rx="3" opacity=".7"/><rect x="48" y="38" width="46" height="5" rx="2.5" opacity=".35"/></g>' +
+    '<rect x="24" y="54" width="164" height="54" rx="8" fill="#e6efed" opacity=".45"/>' +
+    '<path d="M54 94L78 72L100 88L118 76L144 94Z" fill="#0a6b70" opacity=".22"/><circle cx="136" cy="68" r="6" fill="#2e8b57" opacity=".25"/>' +
+    '<g fill="#171923" opacity=".22"><rect x="24" y="120" width="140" height="6" rx="3"/><rect x="24" y="132" width="110" height="6" rx="3"/><rect x="24" y="150" width="164" height="22" rx="6" fill="#dbe6e4"/></g>' +
+    '<g transform="translate(174 20)"><rect width="132" height="86" rx="12" fill="#fff" stroke="#d9e0ea"/><rect x="10" y="10" width="54" height="14" rx="7" fill="#ece8ff"/><text x="37" y="20" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8" font-weight="800" fill="#4b2fd6">Calm · 10%</text>' +
+    '<rect x="10" y="34" width="64" height="5" rx="2.5" fill="#4e5564" opacity=".6"/><rect x="98" y="31" width="22" height="11" rx="5.5" fill="#6c5ce7"/><circle cx="114" cy="36.5" r="4" fill="#fff"/>' +
+    '<rect x="10" y="51" width="54" height="5" rx="2.5" fill="#4e5564" opacity=".6"/><rect x="98" y="48" width="22" height="11" rx="5.5" fill="#0a6b70"/><circle cx="114" cy="53.5" r="4" fill="#fff"/>' +
+    '<rect x="10" y="68" width="46" height="5" rx="2.5" fill="#4e5564" opacity=".6"/><rect x="98" y="65" width="22" height="11" rx="5.5" fill="#cbd5e1"/><circle cx="104" cy="70.5" r="4" fill="#fff"/></g>' +
+    '<g transform="translate(240 116)"><rect width="66" height="64" rx="12" fill="#fff" stroke="#dde9e6"/><path d="M16 20H40M16 28H48" fill="none" stroke="#2e8b57" stroke-width="3" stroke-linecap="round" opacity=".28"/><path d="M14 40Q32 24 52 38" fill="none" stroke="#0a6b70" stroke-width="5.5" stroke-linecap="round"/><text x="33" y="56" text-anchor="middle" font-family="Manrope,sans-serif" font-size="9" font-weight="800" fill="#1a1830">Easy Feed</text></g></svg>',
   easynav: '<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#efede6"/>' +
     '<path d="M-10 150C80 140 160 160 330 130" stroke="#c5dfa8" stroke-width="12" fill="none"/><path d="M-10 150C80 140 160 160 330 130" stroke="#deefc8" stroke-width="8" fill="none"/>' +
     '<path d="M190 -10L210 210" stroke="#ecd592" stroke-width="16"/><path d="M190 -10L210 210" stroke="#f9e5a3" stroke-width="11"/>' +
@@ -510,7 +594,7 @@ var PREVIEWS = {
     '<path d="M196 100c-7-9-11-14-11-19a11 11 0 0 1 22 0c0 5-4 10-11 19z" fill="#6c5ce7"/><circle cx="196" cy="81" r="4" fill="#fff"/>' +
     '<g transform="translate(240 112)"><rect width="66" height="64" rx="12" fill="#fff" stroke="#ddd6c6"/><path d="M19 22Q33 52 47 22" fill="none" stroke="#19a8a6" stroke-width="6" stroke-linecap="round"/><circle cx="19" cy="20" r="6" fill="#19a8a6"/><circle cx="47" cy="20" r="6" fill="#8ed33f"/><text x="33" y="56" text-anchor="middle" font-family="Manrope,sans-serif" font-size="9" font-weight="800" fill="#1a1830">Easy Nav</text></g></svg>',
   tableau: '<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#f6f7fb"/>' +
-    '<rect x="14" y="14" width="292" height="22" rx="6" fill="#1f3a5f"/><text x="24" y="29" font-family="Manrope,sans-serif" font-size="10" font-weight="800" fill="#fff">Sales performance · FY</text>' +
+    '<rect x="14" y="14" width="292" height="22" rx="6" fill="#1f3a5f"/><text x="24" y="29" font-family="Manrope,sans-serif" font-size="10" font-weight="800" fill="#fff">Sales overview · FY</text>' +
     '<g font-family="Manrope,sans-serif"><rect x="14" y="44" width="92" height="44" rx="8" fill="#fff" stroke="#e1e5ee"/><text x="24" y="60" font-size="8" fill="#6b7385">Revenue</text><text x="24" y="79" font-size="16" font-weight="800" fill="#1f3a5f">$4.2M</text>' +
     '<rect x="114" y="44" width="92" height="44" rx="8" fill="#fff" stroke="#e1e5ee"/><text x="124" y="60" font-size="8" fill="#6b7385">Win rate</text><text x="124" y="79" font-size="16" font-weight="800" fill="#e97627">31%</text>' +
     '<rect x="214" y="44" width="92" height="44" rx="8" fill="#fff" stroke="#e1e5ee"/><text x="224" y="60" font-size="8" fill="#6b7385">Top region</text><text x="224" y="79" font-size="16" font-weight="800" fill="#1fa88b">West</text></g>' +
@@ -559,29 +643,104 @@ var PREVIEWS = {
     filters.appendChild(b);
   });
 
-  /* email: the address is put together here, not written in the page, to keep spam bots off it */
+  /* email: assembled here (not hardcoded in HTML) to keep scrapers off it; form delivers via Google Apps Script */
   var EMAIL = ['anandb4141', 'yahoo.co.in'].join('@');
-  var MAILTO = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Hello Anand');
-  document.querySelectorAll('[data-email-link]').forEach(function(a){ a.href = MAILTO; });
+  var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzQhslTIx0rapjoIzJWoyaI4BYW8O3gT9oJLiW1BuLwzwQ2BRHTCCUnnLJYWKMsR8oS/exec';
   document.querySelectorAll('[data-email-text]').forEach(function(el){ el.textContent = EMAIL; });
-  var mails = Array.prototype.slice.call(document.querySelectorAll('.mail')).map(function(box){
-    return { btn: box.querySelector('.mail-btn'), menu: box.querySelector('.mail-menu') };
+
+  var modal = document.getElementById('contactModal');
+  var form = document.getElementById('contactForm');
+  var nameInput = document.getElementById('contactName');
+  var emailInput = document.getElementById('contactEmail');
+  var msgInput = document.getElementById('contactMessage');
+  var honeyInput = form.querySelector('[name="_honey"]');
+  var statusEl = document.getElementById('contactStatus');
+  var submitBtn = document.getElementById('contactSubmit');
+  var closeBtn = document.getElementById('contactClose');
+  var lastTrigger = null;
+
+  function setStatus(kind, text){
+    statusEl.className = 'cmodal-status' + (kind ? ' ' + kind : '');
+    statusEl.textContent = text || '';
+  }
+  function closeModal(){
+    modal.hidden = true;
+    document.querySelectorAll('[data-open-contact]').forEach(function(el){ el.setAttribute('aria-expanded', 'false'); });
+    if(lastTrigger){ lastTrigger.focus(); lastTrigger = null; }
+  }
+  function openModal(trigger){
+    lastTrigger = trigger || null;
+    setStatus('', '');
+    modal.hidden = false;
+    if(trigger) trigger.setAttribute('aria-expanded', 'true');
+    setTimeout(function(){ nameInput.focus(); }, 20);
+  }
+  document.querySelectorAll('[data-open-contact]').forEach(function(btn){
+    btn.addEventListener('click', function(e){ e.preventDefault(); openModal(btn); });
   });
-  function closeAll(except){ mails.forEach(function(m){ if(m !== except){ m.menu.hidden = true; m.btn.setAttribute('aria-expanded', false); } }); }
-  mails.forEach(function(m){
-    m.btn.addEventListener('click', function(e){
-      e.stopPropagation(); closeAll(m);
-      m.menu.hidden = !m.menu.hidden; m.btn.setAttribute('aria-expanded', !m.menu.hidden);
-    });
-  });
-  document.addEventListener('click', function(e){ if(!mails.some(function(m){ return m.menu.contains(e.target); })) closeAll(); });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeAll(); });
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  closeBtn.addEventListener('click', closeModal);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !modal.hidden) closeModal(); });
+
+  function copyFallback(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta);
+    return ok;
+  }
   document.querySelectorAll('[data-email-copy]').forEach(function(copyBtn){ copyBtn.addEventListener('click', function(){
     var label = this.querySelector('span');
-    function done(ok){ label.textContent = ok ? 'Copied' : EMAIL; setTimeout(function(){ label.textContent = 'Copy address'; }, 1800); }
-    if(navigator.clipboard) navigator.clipboard.writeText(EMAIL).then(function(){ done(true); }, function(){ done(false); });
-    else done(false);
+    function done(ok){ label.textContent = ok ? 'Copied' : EMAIL; setTimeout(function(){ label.textContent = 'Copy email id'; }, 1800); }
+    if(navigator.clipboard) navigator.clipboard.writeText(EMAIL).then(function(){ done(true); }, function(){ done(copyFallback(EMAIL)); });
+    else done(copyFallback(EMAIL));
   }); });
+
+  function fetchWithTimeout(url, options, timeoutMs){
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, timeoutMs || 12000) : null;
+    var opts = options || {};
+    if(ctrl) opts.signal = ctrl.signal;
+    return fetch(url, opts).finally(function(){ if(timer) clearTimeout(timer); });
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(honeyInput && honeyInput.value.trim()){ form.reset(); closeModal(); return; }
+    var nameVal = (nameInput.value || '').trim();
+    var emailVal = (emailInput.value || '').trim();
+    var msgVal = (msgInput.value || '').trim();
+    if(!nameVal || !emailVal || !msgVal){ setStatus('is-err', 'Please enter your name, email id, and message.'); return; }
+    if(!emailInput.checkValidity()){ setStatus('is-err', 'Please enter a valid email id.'); emailInput.focus(); return; }
+
+    submitBtn.disabled = true;
+    setStatus('', 'Sending...');
+    fetchWithTimeout(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        name: nameVal.slice(0, 80),
+        email: emailVal.slice(0, 140),
+        message: msgVal.slice(0, 2000)
+      })
+    }, 20000)
+      .then(function(resp){
+        return resp.json().catch(function(){ return {}; }).then(function(data){
+          if(!resp.ok || !data || !data.ok){
+            throw new Error((data && data.error) || ('HTTP ' + resp.status));
+          }
+          form.reset();
+          setStatus('is-ok', 'Message sent! Thank you for reaching out.');
+          setTimeout(function(){ if(!modal.hidden) closeModal(); setStatus('', ''); }, 1800);
+        });
+      })
+      .catch(function(err){
+        if(err && err.name === 'AbortError') setStatus('is-err', 'Request timed out. Please try again.');
+        else setStatus('is-err', 'Could not send right now. You can copy the email id above.');
+      })
+      .finally(function(){ submitBtn.disabled = false; });
+  });
 
   /* light / dark switch (remembered on this device) */
   var root = document.documentElement, KEY = 'ab-theme';
@@ -606,6 +765,118 @@ var PREVIEWS = {
   addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(spy); } }, {passive:true});
   addEventListener('resize', spy);
   spy();
+
+  /* soft pastel borders (distinct hues) for Skills cards */
+  function applyPastelBorders(selector, mix){
+    var nodes = Array.prototype.slice.call(document.querySelectorAll(selector));
+    var base = Math.floor(Math.random() * 360);
+    nodes.forEach(function(el, i){
+      var hue = Math.round(base + i * 137.5) % 360;
+      el.dataset.hue = hue;
+      el.style.setProperty('--hue', hue);
+      el.style.borderColor = 'color-mix(in srgb, hsl(' + hue + ', 78%, 68%) ' + mix + '%, var(--line))';
+    });
+  }
+  applyPastelBorders('.sk', 72);
+
+  /* subtle representative icon on each skill pill */
+  var SKILL_ICONS = {
+    'Data Analysis & Visualisation': '<path d="M4 19h16M7 16v-5M12 16V7M17 16v-8"/>',
+    'Data Quality & Migration': '<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+    'Data Governance': '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    'CRM Management': '<circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.2"/><path d="M17.5 14c2 .4 3.5 1.8 3.5 4"/>',
+    'Reporting & Dashboards': '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 10v10"/>',
+    'Sales & GTM Analytics': '<path d="M4 16l5-5 4 3 7-7"/><path d="M15 7h5v5"/>',
+    'Lead Routing': '<circle cx="6" cy="6" r="2.3"/><circle cx="18" cy="7" r="2.3"/><circle cx="18" cy="17" r="2.3"/><path d="M8.3 6H12l3.7 1M12 6v7l3.7 4"/>',
+    'Workflow & Automation': '<path d="M13 2L5 14h6l-1 8 9-12h-6z"/>',
+    'Salesforce': '<path d="M7 18h10a4 4 0 0 0 .6-7.9A5.5 5.5 0 0 0 7.2 8.8 3.8 3.8 0 0 0 7 18z"/>',
+    'HubSpot': '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="5" r="1.5"/><circle cx="18" cy="16" r="1.5"/><circle cx="6" cy="16" r="1.5"/><path d="M12 6.5V9M14.5 13.6l2.3 1.5M9.5 13.6L7.2 15.1"/>',
+    'Zoho': '<rect x="4" y="6" width="7" height="7" rx="1.5"/><rect x="13" y="11" width="7" height="7" rx="1.5"/><path d="M11 9.5h3.5V11"/>',
+    'RingLead': '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>',
+    'ZoomInfo': '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><path d="M10.5 8v5M8 10.5h5"/>',
+    'Cognism': '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    'Crunchbase': '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 10a2.2 2.2 0 1 0 0 4M14 8v8M14 12a2 2 0 1 1 0 4"/>',
+    'LinkedIn': '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 11v5M8 8v.1M12 16v-5m0 2c0-1.5 1-2 2.2-2s1.8.8 1.8 2v3"/>',
+    'Apollo': '<circle cx="12" cy="12" r="8"/><path d="M12 6.5L15.5 16l-3.5-1.8L8.5 16z"/>',
+    'Outreach': '<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',
+    'Woodpecker': '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/>',
+    'CloudTalk': '<path d="M6.5 4h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z"/>',
+    'Informatica': '<path d="M12 3l8 9-8 9-8-9z"/><path d="M12 8v8M8 12h8"/>',
+    'Clay': '<rect x="4" y="5" width="16" height="3.8" rx="1.8"/><rect x="6" y="10.2" width="12" height="3.8" rx="1.8"/><rect x="8" y="15.4" width="8" height="3.8" rx="1.8"/>',
+    'D&B': '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.8 2.6 14.2 0 17M12 3.5c-2.6 2.8-2.6 14.2 0 17"/>',
+    'Looker': '<circle cx="12" cy="7" r="2.2"/><circle cx="16.5" cy="14" r="3"/><circle cx="7.5" cy="14.5" r="2"/>',
+    'Tableau': '<path d="M12 3v6M9 6h6M5 10v4M3 12h4M19 10v4M17 12h4M12 15v6M9 18h6"/>',
+    'Power BI': '<rect x="4" y="13" width="4" height="7" rx="1"/><rect x="10" y="9" width="4" height="11" rx="1"/><rect x="16" y="4" width="4" height="16" rx="1"/>',
+    'Advanced Excel': '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/>',
+    'Streamlit': '<path d="M12 4L3 19h18z"/><path d="M12 10l4 6H8z"/>',
+    'Pandas': '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/>',
+    'NumPy': '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+    'Matplotlib': '<path d="M4 4v16h16"/><path d="M7 15l4-5 3 2 5-6"/>',
+    'SQL': '<ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"/>',
+    'PostgreSQL': '<ellipse cx="12" cy="6.5" rx="6.5" ry="2.8"/><path d="M5.5 6.5v10c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8v-10"/><path d="M9 12.5h6"/>',
+    'Supabase': '<path d="M13.5 3L5.5 13h6.5l-1.5 8 8-10H12z"/>',
+    'MongoDB': '<path d="M12 3c3.5 3.5 5 7 5 10.5A5 5 0 0 1 7 13.5C7 10 8.5 6.5 12 3z"/><path d="M12 10v11"/>',
+    'MySQL': '<ellipse cx="9" cy="7" rx="5" ry="2.2"/><path d="M4 7v8c0 1.2 2.2 2.2 5 2.2"/><ellipse cx="15" cy="12" rx="5" ry="2.2"/><path d="M10 12v6c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2v-6"/>',
+    'Python': '<path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V9a2 2 0 0 1-2 2h-4a2 2 0 0 0-2 2v3.5A2.5 2.5 0 0 0 10.5 19h3a2.5 2.5 0 0 0 2.5-2.5V15"/><path d="M8 9H5.5A2.5 2.5 0 0 0 3 11.5v2A2.5 2.5 0 0 0 5.5 16H8M16 11h2.5A2.5 2.5 0 0 1 21 13.5v2A2.5 2.5 0 0 1 18.5 18H16"/>',
+    'Vue JS': '<path d="M3 5l9 15 9-15"/><path d="M7.5 5L12 12.5 16.5 5"/>',
+    'HTML/CSS': '<path d="M5 4h14l-1.3 13.5L12 20l-5.7-2.5z"/><path d="M8.5 9h7M9 13h6"/>',
+    'REST API': '<path d="M7 8l-4 4 4 4M17 8l4 4-4 4M9.5 12h5"/>',
+    'Jupyter': '<ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-24 12 12)"/><circle cx="12" cy="12" r="2.2"/><circle cx="17.5" cy="6.5" r="1.3"/><circle cx="6.5" cy="17.5" r="1.3"/>',
+    'GitHub': '<circle cx="7" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="9" r="2"/><path d="M7 8v8M17 11c0 3-3 4-10 4"/>',
+    'Docker': '<rect x="5" y="10" width="4" height="3.5"/><rect x="10" y="10" width="4" height="3.5"/><rect x="10" y="6" width="4" height="3.5"/><rect x="15" y="10" width="4" height="3.5"/><path d="M3 14.5h18c-.6 3.2-3.4 5-8 5-5 0-9-1.8-10-5z"/>',
+    'AWS': '<path d="M6.5 15h11a3.2 3.2 0 0 0 .5-6.3A4.5 4.5 0 0 0 9.4 7.5 3.3 3.3 0 0 0 6.5 15z"/><path d="M5 18.2c4 1.8 10 1.8 14 0"/>',
+    'Jira': '<path d="M12 3l7 7-7 7-7-7z"/><path d="M9.5 10.5L12 13l2.5-2.5"/>',
+    'Claude': '<path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>',
+    'Gemini': '<path d="M12 3c1.2 4.8 4.2 7.8 9 9-4.8 1.2-7.8 4.2-9 9-1.2-4.8-4.2-7.8-9-9 4.8-1.2 7.8-4.2 9-9z"/>',
+    'Qwen': '<polygon points="12 3 19.5 7.5 19.5 16.5 12 21 4.5 16.5 4.5 7.5"/><circle cx="12" cy="12" r="2.3"/>',
+    'Claude Code': '<path d="M4 17l4-4-4-4M11 17h6"/><path d="M18 4v4M16 6h4"/>',
+    'Antigravity CLI': '<path d="M12 4l6 14-6-3-6 3z"/>',
+    'LLM Studio': '<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="1.8" fill="var(--paper)"/><circle cx="15" cy="12" r="1.8" fill="var(--paper)"/><circle cx="10" cy="17" r="1.8" fill="var(--paper)"/>',
+    'n8n': '<circle cx="5" cy="12" r="2"/><circle cx="12" cy="7" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="19" cy="17" r="2"/><path d="M7 12h3l2-5M14 7h3M10 12l2 5h5"/>',
+    'Zapier': '<path d="M12 4v5.5M12 14.5V20M4 12h5.5M14.5 12H20M6.4 6.4l3.9 3.9M13.7 13.7l3.9 3.9M17.6 6.4l-3.9 3.9M10.3 13.7l-3.9 3.9"/>',
+    'Gong': '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 10v4M12 7.5v9M15.5 10v4"/>',
+    'DealHub': '<path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M14 3.5v4h4M9 12.5h6M9 16h4"/>',
+    'Salesloft': '<path d="M4 17l5-5 4 3 7-8"/><path d="M16 7h4v4"/>'
+  };
+  document.querySelectorAll('.chips span').forEach(function(pill){
+    var label = (pill.textContent || '').trim();
+    var path = SKILL_ICONS[label];
+    if(!path) return;
+    pill.insertAdjacentHTML('afterbegin', '<svg class="chip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + '</svg>');
+  });
+
+  /* hero orbit: rotating Tools & Stack headings; clicking scrolls smoothly to the corresponding Skills card */
+  var portrait = document.querySelector('.portrait');
+  var orbitEl = portrait && portrait.querySelector('.orbit');
+  var toolCards = Array.prototype.slice.call(document.querySelectorAll('.skills .sk'));
+  if(orbitEl && toolCards.length){
+    var step = 360 / toolCards.length;
+    var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var flashTimer = null;
+    toolCards.forEach(function(card, i){
+      var h3 = card.querySelector('h3');
+      var icon = h3 && h3.querySelector('i');
+      var title = h3 ? (h3.lastChild ? h3.lastChild.textContent.trim() : h3.textContent.trim()) : '';
+      var holder = document.createElement('span');
+      holder.style.setProperty('--a', (-90 + i * step).toFixed(2) + 'deg');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'orbit-pill';
+      btn.setAttribute('aria-label', 'Jump to ' + title + ' in Skills');
+      if(icon) btn.appendChild(icon.cloneNode(true));
+      btn.appendChild(document.createTextNode(title));
+      btn.style.setProperty('--hue', card.dataset.hue || '250');
+      btn.addEventListener('click', function(){
+        clearTimeout(flashTimer);
+        toolCards.forEach(function(c){ c.classList.remove('is-flash'); });
+        card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+        card.classList.add('is-flash');
+        flashTimer = setTimeout(function(){ card.classList.remove('is-flash'); }, 1400);
+      });
+      holder.appendChild(btn);
+      orbitEl.appendChild(holder);
+    });
+  }
 
   /* gentle reveals as you scroll */
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.12});

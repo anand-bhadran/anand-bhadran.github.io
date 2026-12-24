@@ -169,8 +169,8 @@ button.tile{width:100%;font:inherit;text-align:left;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.orbit-pill{transition:none}.orbit-pill.glare::after{animation:none}}
 
 /* KPI strip */
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:56px}
-@media (max-width:820px){.kpis{grid-template-columns:1fr}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+@media (max-width:960px){.kpis{grid-template-columns:repeat(2,1fr)}}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;position:relative;overflow:hidden}
 .kpi b{display:block;font-family:var(--display);font-size:2.3rem;line-height:1;letter-spacing:-.03em}
 .kpi small{display:block;margin-top:8px;color:var(--muted);font-size:14px;font-weight:600;line-height:1.35}
@@ -242,6 +242,10 @@ a.item:hover{transform:translateY(-4px);border-color:var(--accent)}
 .list li:first-child{border-top:0}
 .list ul{list-style:none;margin:0;padding:0}
 .list small{color:var(--muted);font-weight:700;white-space:nowrap}
+.list li > span{min-width:0}
+.list li > span small{white-space:normal}
+.two > *{min-width:0}
+html{overflow-x:clip}
 
 /* ---------- connect ---------- */
 .connect{background:var(--ink);color:var(--paper)}
@@ -325,7 +329,7 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
       <span class="status"><i></i> Open to CRM &amp; Data Operations roles</span>
       <h1>Anand<br><em>Bhadran</em></h1>
       <p class="role">CRM &amp; Data Operations Analyst</p>
-      <p class="lede">I keep GTM data clean, routed and reported, so Marketing, Events, Partnerships and Sales teams can trust what they see. Most recently at Deel; on the side, I build dashboards and apps like Easy Nav and Easy Feed.</p>
+      <p class="lede">3 years in CRM and data operations for GTM teams at Deel, after 6 years in IT sales. I keep data clean, routed and reported, so teams can trust what they see. On the side, I build dashboards and apps like Easy Nav.</p>
       <div class="cta">
         <a class="btn btn-dark" href="#work">Portfolio
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -352,9 +356,10 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
 
   <div class="wrap">
     <div class="kpis">
-      <div class="kpi reveal"><b>300+</b><small>qualified opportunities a month in net-new accounts, doubled</small></div>
+      <div class="kpi reveal"><b>300</b><small>opportunities a month in new accounts, doubled</small></div>
+      <div class="kpi reveal"><b>50K</b><small>APAC accounts kept accurate, with their contacts and opportunities</small></div>
       <div class="kpi reveal"><b>1,000+</b><small>reliable sales signals a month from M&amp;A and funding data</small></div>
-      <div class="kpi reveal"><b>150+</b><small>events a year with automated lead routing</small></div>
+      <div class="kpi reveal"><b>150+</b><small>annual events and 7 data sources, in one streamlined flow</small></div>
     </div>
   </div>
 </section>
@@ -374,7 +379,7 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
       <div class="sk reveal"><h3><i>⌘</i>Data Analysis</h3><div class="chips"><span>Advanced Excel</span><span>Pandas</span><span>NumPy</span></div></div>
       <div class="sk reveal"><h3><i>❖</i>Data Governance</h3><div class="chips"><span>RingLead</span><span class="sub">Informatica</span></div></div>
       <div class="sk reveal"><h3><i>⛁</i>Data sources</h3><div class="chips"><span>ZoomInfo</span><span>Cognism</span><span>Crunchbase</span><span>LinkedIn</span><span>Apollo</span><span>Clay</span><span>Amplemarket</span><span>D&amp;B</span></div></div>
-      <div class="sk reveal"><h3><i>▥</i>Data Visualisation</h3><div class="chips"><span>Looker</span><span>Tableau</span><span>Power BI</span><span>Streamlit</span><span>Matplotlib</span></div></div>
+      <div class="sk reveal"><h3><i>▥</i>Data Visualisation</h3><div class="chips"><span>Looker</span><span>Tableau</span><span>Power BI</span><span>PostHog</span><span>Streamlit</span><span>Matplotlib</span></div></div>
       <div class="sk reveal"><h3><i>✦</i>AI</h3><div class="chips"><span>Claude</span><span>Gemini</span><span>Qwen</span><span>Claude Code</span><span>Antigravity CLI</span><span>LLM Studio</span></div></div>
       <div class="sk reveal"><h3><i>⟨/⟩</i>Programming</h3><div class="chips"><span>Python</span><span>Vue JS</span><span>HTML/CSS</span><span>Jupyter</span><span>GitHub</span><span>Docker</span><span>AWS</span><span>Jira</span><span class="sub">REST API</span></div></div>
       <div class="sk reveal"><h3><i>▤</i>Database</h3><div class="chips"><span>SQL</span><span>PostgreSQL</span><span>Supabase</span><span>MongoDB</span><span>MySQL</span></div></div>
@@ -392,8 +397,8 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
         <li><span>RingLead</span><small>ZoomInfo</small></li>
       </ul></div>
       <div class="list reveal"><h3>Education</h3><ul>
-        <li><span>MBA, Marketing<br><small style="font-weight:600">School of Management &amp; Business Studies, MG University, Kottayam</small></span><small>2009 – 2011</small></li>
-        <li><span>B.Tech, Computer Science<br><small style="font-weight:600">Ilahia College of Engineering &amp; Technology, Muvattupuzha</small></span><small>2005 – 2009</small></li>
+        <li><span>MBA, Marketing<br><small style="font-weight:600">School of Management &amp; Business Studies, MG University, Kottayam</small></span><small>2011</small></li>
+        <li><span>B.Tech, Computer Science<br><small style="font-weight:600">Ilahia College of Engineering &amp; Technology, Muvattupuzha</small></span><small>2009</small></li>
       </ul></div>
     </div>
   </div>
@@ -423,35 +428,33 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
         <header><h3>Sr. Data Operations Analyst</h3><span class="when">Apr 2023 – Apr 2026</span></header>
         <p class="where">Deel Inc. · Remote</p>
         <ul>
-          <li>Owned CRM and Data Operations for global GTM teams: Marketing, Events, Partnerships and Sales.</li>
-          <li>Built Salesforce and Looker reports and dashboards for Territory and Sales Planning.</li>
-          <li>Automated Lead Routing and Campaign Workflows across 150+ events a year.</li>
-          <li>Structured M&amp;A and Funding data into 1,000+ reliable Sales signals per month.</li>
-          <li>Maintained Data Integrity across APAC Accounts, Contacts and Opportunities.</li>
+          <li>Maintained data integrity for 50K APAC accounts and their contacts and opportunities.</li>
+          <li>Structured M&amp;A and funding data into 1,000+ reliable sales signals per month.</li>
+          <li>Automated lead routing and HubSpot workflows for 150+ annual events.</li>
+          <li>Built Salesforce and Looker dashboards for Sales Leadership to assign territories and accounts.</li>
+          <li>Streamlined data flow from 7 data sources for Marketing, Events, Partnerships and Sales.</li>
         </ul>
-        <div class="wins"><span>2× qualified opportunities, to 300+ a month</span><span>150+ events automated</span></div>
+        <div class="wins"><span>Opportunities in new accounts doubled to 300 a month</span><span>50K APAC accounts</span></div>
       </article>
       <article class="stop reveal">
         <header><h3>Sr. Business Development Executive</h3><span class="when">Jun 2020 – Mar 2023</span></header>
         <p class="where">Webdura Technologies · Cochin</p>
         <ul>
-          <li>Managed sales data and pipeline in CRM for 10+ EU/UK accounts.</li>
+          <li>Managed EU/UK sales data and pipeline in CRM for 100+ monthly opportunities.</li>
           <li>Supported territory planning, sales reporting and forecasting for EU/UK markets.</li>
-          <li>Coordinated deal hand-offs and follow-ups with the Swedish delivery team.</li>
-          <li>Supported Product Development and Resource Augmentation deals from proposal to close.</li>
+          <li>Coordinated deal hand-offs and follow-ups with the Nordics delivery team.</li>
         </ul>
-        <div class="wins"><span>CRM pipeline data</span><span>Sales reporting &amp; forecasting</span></div>
+        <div class="wins"><span>100+ monthly opportunities</span><span>Sales reporting &amp; forecasting</span></div>
       </article>
       <article class="stop reveal">
         <header><h3>Business Development Executive</h3><span class="when">Jan 2017 – Dec 2019</span></header>
         <p class="where">Bridge Global · Cochin</p>
         <ul>
-          <li>Tracked opportunity data for Resource Augmentation, Custom Apps and MS Dynamics deals.</li>
+          <li>Managed opportunity and client data in CRM across EU/UK, USA and APAC, closing 12+ accounts.</li>
+          <li>Ran sales pipeline and reporting for Resource Augmentation and Custom Apps.</li>
           <li>Mapped internal talent and skills data against market demand.</li>
-          <li>Built and updated sales collateral for Resource Augmentation.</li>
-          <li>Managed opportunity and client data for 12+ accounts across EU/UK, USA and APAC.</li>
         </ul>
-        <div class="wins"><span>Opportunity data tracking</span><span>Skills data mapping</span></div>
+        <div class="wins"><span>12+ accounts closed</span><span>Skills data mapping</span></div>
       </article>
     </div>
   </div>
@@ -574,17 +577,17 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
    badge:   a small label on the picture, e.g. 'Live', 'In testing', 'Coming soon'            */
 var SHOWCASE = [
   { title:'Easy Nav', kind:'App', preview:'easynav', url:'https://easynavapp.com',
-    text:'A calm, clutter-free map with custom routes, events and social sharing. Includes an admin panel with a custom SQL editor on a cloud PostgreSQL database. Built with Vue and Python; in limited testing on Android.',
+    text:'A calm, clutter-free map covering 200+ cities, 800+ spots and 100+ live events, with custom routes and sharing. Includes an admin panel with a custom SQL editor on a cloud PostgreSQL database. In limited testing on Android.',
     tags:['Vue','Python','PostgreSQL','SQL','Android'] },
-  { title:'Easy Feed', kind:'Tool', preview:'easyfeed', url:'https://feed.easynavapp.com',
-    text:'A privacy-first web productivity tool that filters distracting feeds on X, LinkedIn, Facebook and Instagram. Backed by a custom dashboard for analytics, users and feedback. Built with JavaScript for Chrome and Firefox.',
-    tags:['JavaScript','Chrome','Firefox','Analytics'] },
   { title:'Sales Dashboards', kind:'Dashboard', preview:'tableau', url:'https://public.tableau.com/app/profile/anand.b3594',
-    text:'Three Tableau dashboards on sample sales data: bikes, accessories and PCs. One finding: bikes are only 3% of units sold but bring in 64% of profit.',
+    text:'Three Tableau dashboards on sample sales data. The main one opens on $14.2M in 2014 sales across 6 countries. From 2011 to 2016, bikes were only 3% of units sold but 64% of profit.',
     tags:['Tableau','Sales analytics','Data storytelling'] },
   { title:'Easy Space', kind:'App', preview:'easyspace', url:'https://space.easynavapp.com',
     text:'A calm planner that puts tasks, calendar and routines side by side, with notes and bookmarks close by. Look around without an account. Built with Vue and Python; Android app in testing.',
-    tags:['Vue','Python','FastAPI','PostgreSQL'] }
+    tags:['Vue','Python','FastAPI','PostgreSQL'] },
+  { title:'Easy Feed', kind:'Tool', preview:'easyfeed', url:'https://feed.easynavapp.com',
+    text:'A privacy-first web productivity tool that filters distracting feeds on X, LinkedIn, Facebook and Instagram. Backed by a custom dashboard for analytics, users and feedback. Built with JavaScript for Chrome and Firefox.',
+    tags:['JavaScript','Chrome','Firefox','Analytics'] }
 ];
 
 /* the little pictures on each card, drawn in SVG */
@@ -610,7 +613,7 @@ var PREVIEWS = {
     '<circle cx="70" cy="186" r="7" fill="#6c5ce7"/><circle cx="70" cy="186" r="3" fill="#fff"/>' +
     '<path d="M196 100c-7-9-11-14-11-19a11 11 0 0 1 22 0c0 5-4 10-11 19z" fill="#6c5ce7"/><circle cx="196" cy="81" r="4" fill="#fff"/>' +
     '<g transform="translate(240 112)"><rect width="66" height="64" rx="12" fill="#fff" stroke="#ddd6c6"/><path d="M19 22Q33 52 47 22" fill="none" stroke="#19a8a6" stroke-width="6" stroke-linecap="round"/><circle cx="19" cy="20" r="6" fill="#19a8a6"/><circle cx="47" cy="20" r="6" fill="#8ed33f"/><text x="33" y="56" text-anchor="middle" font-family="Manrope,sans-serif" font-size="9" font-weight="800" fill="#1a1830">Easy Nav</text></g></svg>',
-  tableau: '<img src="assets/bike-sales.jpg" width="1200" height="750" loading="lazy" alt="Bike Sales Analysis dashboard in Tableau">',
+  tableau: '<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#f4f1ea"/><g font-family="Manrope,sans-serif"><text x="14" y="27" font-size="14" font-weight="800" fill="#1f2937">Bike Sales Analysis</text><rect x="14" y="40" width="92" height="44" rx="8" fill="#fff" stroke="#e2ded3"/><text x="24" y="55" font-size="8" fill="#6b7280">Revenue, 2014</text><text x="24" y="75" font-size="17" font-weight="800" fill="#0f5257">$14.2M</text><rect x="114" y="40" width="92" height="44" rx="8" fill="#fff" stroke="#e2ded3"/><text x="124" y="55" font-size="8" fill="#6b7280">Profit, 2014</text><text x="124" y="75" font-size="17" font-weight="800" fill="#0f5257">$5.9M</text><rect x="214" y="40" width="92" height="44" rx="8" fill="#fff" stroke="#e2ded3"/><text x="224" y="55" font-size="8" fill="#6b7280">Countries</text><text x="224" y="75" font-size="17" font-weight="800" fill="#e8883a">6</text><rect x="14" y="92" width="162" height="98" rx="8" fill="#fff" stroke="#e2ded3"/><text x="22" y="106" font-size="8" font-weight="800" fill="#1f2937">Top products by units, 2014</text><text x="70" y="122" text-anchor="end" font-size="7.5" fill="#5b6472">Water bottle</text><rect x="75" y="114" width="84" height="10" rx="2" fill="#0f5257"/><text x="79" y="121.6" font-size="7" font-weight="700" fill="#fff">48.1K</text><text x="70" y="137" text-anchor="end" font-size="7.5" fill="#5b6472">Patch kit</text><rect x="75" y="129" width="79" height="10" rx="2" fill="#0f5257"/><text x="79" y="136.6" font-size="7" font-weight="700" fill="#fff">45.2K</text><text x="70" y="152" text-anchor="end" font-size="7.5" fill="#5b6472">Mountain tube</text><rect x="75" y="144" width="53" height="10" rx="2" fill="#0f5257"/><text x="79" y="151.6" font-size="7" font-weight="700" fill="#fff">30.1K</text><text x="70" y="167" text-anchor="end" font-size="7.5" fill="#5b6472">Logo cap</text><rect x="75" y="159" width="35" height="10" rx="2" fill="#0f5257"/><text x="79" y="166.6" font-size="7" font-weight="700" fill="#fff">19.8K</text><text x="70" y="182" text-anchor="end" font-size="7.5" fill="#5b6472">Sport helmet</text><rect x="75" y="174" width="32" height="10" rx="2" fill="#0f5257"/><text x="79" y="181.6" font-size="7" font-weight="700" fill="#fff">18.0K</text><rect x="184" y="92" width="122" height="98" rx="8" fill="#fff" stroke="#e2ded3"/><text x="194" y="106" font-size="8" font-weight="800" fill="#1f2937">Bikes, 2011 to 2016</text><text x="194" y="125" font-size="8" fill="#5b6472">Share of units</text><text x="296" y="125" text-anchor="end" font-size="11" font-weight="800" fill="#0f5257">3%</text><rect x="194" y="130" width="102" height="8" rx="4" fill="#ece8de"/><rect x="194" y="130" width="5" height="8" rx="2.5" fill="#0f5257"/><text x="194" y="160" font-size="8" fill="#5b6472">Share of profit</text><text x="296" y="160" text-anchor="end" font-size="11" font-weight="800" fill="#e8883a">64%</text><rect x="194" y="165" width="102" height="8" rx="4" fill="#ece8de"/><rect x="194" y="165" width="65" height="8" rx="4" fill="#e8883a"/></g></svg>',
   easyspace: '<img src="assets/easy-space.jpg?v=2" width="960" height="600" loading="lazy" alt="Easy Space planner on a phone, in light and dark mode">',
   youtube: '<svg viewBox="0 0 320 200"><defs><linearGradient id="yt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2350"/><stop offset=".55" stop-color="#4a2f6d"/><stop offset="1" stop-color="#c2552b"/></linearGradient></defs><rect width="320" height="200" fill="url(#yt)"/>' +
     '<path d="M0 150L40 120L70 136L110 100L150 128L190 92L236 124L270 106L320 130V200H0Z" fill="#1d1838" opacity=".7"/><path d="M0 172L50 150L96 164L140 140L188 160L240 138L320 156V200H0Z" fill="#14112a"/>' +
@@ -824,6 +827,7 @@ var PREVIEWS = {
     'Streamlit': '<path d="M12 4L3 19h18z"/><path d="M12 10l4 6H8z"/>',
     'Pandas': '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/>',
     'NumPy': '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+    'PostHog': '<path d="M4 20V6l14 14z"/><path d="M4 13l7 7M11 6l7 7"/>',
     'Matplotlib': '<path d="M4 4v16h16"/><path d="M7 15l4-5 3 2 5-6"/>',
     'SQL': '<ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"/>',
     'PostgreSQL': '<ellipse cx="12" cy="6.5" rx="6.5" ry="2.8"/><path d="M5.5 6.5v10c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8v-10"/><path d="M9 12.5h6"/>',

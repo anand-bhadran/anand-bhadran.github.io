@@ -225,9 +225,12 @@ a.item:hover{transform:translateY(-4px);border-color:var(--accent)}
 @media (max-width:720px){.skills{grid-template-columns:1fr}}
 .sk{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px;scroll-margin-top:96px;transition:box-shadow .3s ease,transform .3s ease}
 .sk.is-flash{box-shadow:0 0 0 4px color-mix(in srgb,hsl(var(--hue,212),82%,62%) 34%,transparent),var(--shadow);transform:translateY(-2px)}
-.sk h3{font-size:1.1rem;font-family:var(--body);font-weight:800;letter-spacing:0;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.sk h3{font-size:1.2rem;font-family:var(--body);font-weight:800;letter-spacing:0;margin-bottom:16px;display:flex;align-items:center;gap:14px}
 .sk h3:last-child{margin-bottom:0}
-.sk h3 i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);font-style:normal;font-size:15px}
+.sk h3 i{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,hsl(var(--hue,275) 68% 62%),hsl(var(--hue,275) 66% 44%));box-shadow:0 6px 14px -6px hsl(var(--hue,275) 66% 40% / .55),inset 0 1px 0 rgb(255 255 255 / .28)}
+.sk h3 i svg{width:26px;height:26px}
+.sk h3 i svg,.orbit-pill i svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}   /* icons: Lucide (ISC licence) */
+.orbit-pill i svg{width:15px;height:15px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chips span{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
 .chips .chip-ico{width:16px;height:16px;flex:none;color:var(--muted);opacity:.55}
@@ -372,22 +375,22 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
       <span class="eyebrow">Skills</span>
       <h2>Core strengths</h2>
     </div>
-    <div class="sk core-block reveal"><h3><i>◎</i>Core</h3><div class="chips"><span>Data Analysis &amp; Visualisation</span><span>Data Quality &amp; Migration</span><span>Data Governance</span><span>CRM Management</span><span>Reporting &amp; Dashboards</span><span>Sales &amp; GTM Analytics</span><span>Lead Routing</span><span>Workflow &amp; Automation</span><span>Business Development</span></div></div>
+    <div class="sk core-block reveal"><h3><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></i>Core</h3><div class="chips"><span>Data Analysis &amp; Visualisation</span><span>Data Quality &amp; Migration</span><span>Data Governance</span><span>CRM Management</span><span>Reporting &amp; Dashboards</span><span>Sales &amp; GTM Analytics</span><span>Lead Routing</span><span>Workflow &amp; Automation</span><span>Business Development</span></div></div>
     <div class="sec-head sub-head reveal">
       <span class="eyebrow">Tools &amp; Stack</span>
       <h2>What I work with</h2>
     </div>
     <div class="skills">
-      <div class="sk reveal"><h3><i>⌘</i>Data Analysis</h3><div class="chips"><span>Advanced Excel</span><span>Pandas</span><span>NumPy</span></div></div>
-      <div class="sk reveal"><h3><i>❖</i>Data Governance</h3><div class="chips"><span>RingLead</span><span class="sub">Informatica</span></div></div>
-      <div class="sk reveal"><h3><i>⛁</i>Data sources</h3><div class="chips"><span>ZoomInfo</span><span>Cognism</span><span>Crunchbase</span><span>LinkedIn</span><span>Apollo</span><span>Clay</span><span>Amplemarket</span><span>D&amp;B</span></div></div>
-      <div class="sk reveal"><h3><i>▥</i>Data Visualisation</h3><div class="chips"><span>Looker</span><span>Tableau</span><span>Power BI</span><span>PostHog</span><span>Streamlit</span><span>Matplotlib</span></div></div>
-      <div class="sk reveal"><h3><i>✦</i>AI</h3><div class="chips"><span>Claude</span><span>Gemini</span><span>Qwen</span><span>Claude Code</span><span>Antigravity CLI</span><span>LLM Studio</span></div></div>
-      <div class="sk reveal"><h3><i>⟨/⟩</i>Programming</h3><div class="chips"><span>Python</span><span>Vue JS</span><span>HTML/CSS</span><span>Jupyter</span><span>GitHub</span><span>Docker</span><span>AWS</span><span>Jira</span><span class="sub">REST API</span></div></div>
-      <div class="sk reveal"><h3><i>▤</i>Database</h3><div class="chips"><span>SQL</span><span>PostgreSQL</span><span>Supabase</span><span>MongoDB</span><span>MySQL</span></div></div>
-      <div class="sk reveal"><h3><i>◈</i>CRM</h3><div class="chips"><span>Salesforce</span><span>HubSpot</span><span>Zoho</span></div></div>
-      <div class="sk reveal"><h3><i>⚙</i>GTM Automation</h3><div class="chips"><span>n8n</span><span>Outreach</span><span>Woodpecker</span><span>CloudTalk</span><span>Zapier</span></div></div>
-      <div class="sk reveal"><h3><i>◔</i>Revenue Operations</h3><div class="chips"><span>Gong</span><span class="sub">Salesloft</span><span class="sub">DealHub</span></div></div>
+      <div class="sk reveal"><h3><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7"/></svg></i>Data Analysis</h3><div class="chips"><span>Advanced Excel</span><span>Pandas</span><span>NumPy</span></div></div>
+      <div class="sk reveal"><h3><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></i>Data Governance</h3><div class="chips"><span>RingLead</span><span class="sub">Informatica</span></div></div>
+      <div class="sk reveal"><h3><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></i>Data sources</h3><div class="chips"><span>ZoomInfo</span><span>Cognism</span><span>Crunchbase</span><span>LinkedIn</span><span>Apollo</span><span>Clay</span><span>Amplemarket</span><span>D&amp;B</span></div></div>
+      <div class="sk reveal"><h3><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="15" y="5" width="4" height="12" rx="1"/><rect x="7" y="8" width="4" height="9" rx="1"/></svg></i>Data Visualisation</h3><div class="chips"><span>Looker</span><span>Tableau</span><span>Power BI</span><span>PostHog</span><span>Streamlit</span><span>Matplotlib</span></div></div>
+      <div class="sk reveal"><h3><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg></i>AI</h3><div class="chips"><span>Claude</span><span>Gemini</span><span>Qwen</span><span>Claude Code</span><span>Antigravity CLI</span><span>LLM Studio</span></div></div>
+      <div class="sk reveal"><h3><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></i>Programming</h3><div class="chips"><span>Python</span><span>Vue JS</span><span>HTML/CSS</span><span>Jupyter</span><span>GitHub</span><span>Docker</span><span>AWS</span><span>Jira</span><span class="sub">REST API</span></div></div>
+      <div class="sk reveal"><h3><i><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></i>Database</h3><div class="chips"><span>SQL</span><span>PostgreSQL</span><span>Supabase</span><span>MongoDB</span><span>MySQL</span></div></div>
+      <div class="sk reveal"><h3><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 2v2"/><path d="M17.915 21a6 6 0 1 0-12 0"/><path d="M8 2v2"/><circle cx="12" cy="11" r="4"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></i>CRM</h3><div class="chips"><span>Salesforce</span><span>HubSpot</span><span>Zoho</span></div></div>
+      <div class="sk reveal"><h3><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></i>GTM Automation</h3><div class="chips"><span>n8n</span><span>Outreach</span><span>Woodpecker</span><span>CloudTalk</span><span>Zapier</span></div></div>
+      <div class="sk reveal"><h3><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg></i>Revenue Operations</h3><div class="chips"><span>Gong</span><span class="sub">Salesloft</span><span class="sub">DealHub</span></div></div>
     </div>
     <div class="two">
       <div class="list reveal"><h3>Education</h3><ul>

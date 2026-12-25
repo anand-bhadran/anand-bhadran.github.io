@@ -589,7 +589,7 @@ a.yt:hover .thumb-frame img{transform:scale(1.04)}
 <script>
 /* ===== The showcase. To add a dashboard or app, add one entry to this list =====
    kind:    shown above the title (also used for the filter buttons)
-   preview: 'easyfeed' | 'easynav' | 'tableau' | 'easyspace' | 'youtube' | 'looker' (add new pictures to PREVIEWS below)
+   preview: 'easyfeed' | 'easynav' | 'tableau' | 'easyspace' | 'youtube' | 'looker' | 'hub' (add new pictures to PREVIEWS below)
    url:     where the card goes (leave out for "coming soon")
    badge:   a small label on the picture, e.g. 'Live', 'In testing', 'Coming soon'            */
 var SHOWCASE = [
@@ -600,19 +600,23 @@ var SHOWCASE = [
     text:'Three interactive dashboards on sample sales data, exploring sales, profit, products and customers.',
     tags:['Tableau','Sales analytics','Data storytelling'] },
   { title:'Looker Dashboards', kind:'Dashboard', preview:'looker', url:'https://datastudio.google.com/reporting/eb7bc997-14de-4e80-a946-74581e242077/page/p_ddfc4vwiae',
-    text:'Live analytics for Easy Nav, Easy Feed, Easy Space and my Anand Console YouTube channel. The Easy Nav page tracks places, cities, states and events, with a state filter.',
+    text:'Live analytics across a portfolio of products and their users, covering usage, content and engagement, with filters to explore the detail.',
     tags:['Looker Studio','Google Sheets','Apps Script'] },
   { title:'Easy Space', kind:'App', preview:'easyspace', url:'https://space.easynavapp.com',
     text:'A calm planner that puts tasks, calendar and routines side by side, with notes and bookmarks close by. Look around without an account. Built with Vue and Python; Android app in testing.',
     tags:['Vue','Python','FastAPI','PostgreSQL'] },
   { title:'Easy Feed', kind:'Tool', preview:'easyfeed', url:'https://feed.easynavapp.com',
     text:'A privacy-first web productivity tool that filters distracting feeds on X, LinkedIn, Facebook and Instagram. Backed by a custom dashboard for analytics, users and feedback. Built with JavaScript for Chrome and Firefox.',
-    tags:['JavaScript','Chrome','Firefox','Analytics'] }
+    tags:['JavaScript','Chrome','Firefox','Analytics'] },
+  { title:'Custom Dashboards', kind:'Dashboard', preview:'hub', url:'https://hub.easynavapp.com/',
+    text:'A custom-built analytics hub that brings a portfolio of products and their users into one view, with a page for each and daily updates.',
+    tags:['Analytics','Data visualisation','Daily refresh'] }
 ];
 
 /* the little pictures on each card, drawn in SVG */
 var PREVIEWS = {
-  looker: '<img src="assets/looker-2x.webp" srcset="assets/looker-1x.webp 1x, assets/looker-2x.webp 2x, assets/looker-3x.webp 3x" width="708" height="442" loading="lazy" alt="Easy Nav analytics dashboard in Looker Studio">',
+  looker: '<img src="assets/looker-2x.webp" srcset="assets/looker-1x.webp 1x, assets/looker-2x.webp 2x, assets/looker-3x.webp 3x" width="708" height="442" loading="lazy" alt="Product analytics dashboard in Looker Studio">',
+  hub: '<img src="assets/hub-2x.webp" srcset="assets/hub-1x.webp 1x, assets/hub-2x.webp 2x, assets/hub-3x.webp 3x" width="708" height="442" loading="lazy" alt="Custom analytics hub overview">',
   easyfeed: '<img src="assets/easy-feed-2x.webp" srcset="assets/easy-feed-1x.webp 1x, assets/easy-feed-2x.webp 2x, assets/easy-feed-3x.webp 3x" width="708" height="442" loading="lazy" alt="Easy Feed settings menu">',
   easynav: '<img src="assets/easy-nav-2x.webp" srcset="assets/easy-nav-1x.webp 1x, assets/easy-nav-2x.webp 2x, assets/easy-nav-3x.webp 3x" width="708" height="442" loading="lazy" alt="Easy Nav giving directions on a phone">',
   tableau: '<img src="assets/tableau-2x.webp" srcset="assets/tableau-1x.webp 1x, assets/tableau-2x.webp 2x, assets/tableau-3x.webp 3x" width="708" height="442" loading="lazy" alt="Bike sales dashboard in Tableau">',
